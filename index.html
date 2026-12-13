@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1100">
+<title>SBLG+ — Skyblock Learners Guide</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/press-start-2p/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/vt323/index.css">
+<style>
+  :root{
+    --sky1:#2a1a5e; --sky2:#6a2fa0; --sky3:#c23d8e; --sky4:#ff7a59; --sky5:#ffd166;
+    --grass-top:#6dd16d; --grass-side:#5aa84f; --grass-dark:#3f7a37;
+    --dirt:#8a5a3b; --dirt-dark:#6b4329;
+    --gold:#ffcf4d; --mint:#6ef0c8; --ink:#0d0a1a; --sun:#ffd34d;
+    --card:#241a44; --card2:#2e2155; --line:#5a47a0;
+    --pix:'Press Start 2P',monospace; --read:'VT323',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--read);font-size:23px;line-height:1.5;color:#efe9ff;background:#140d28;overflow-x:hidden}
+  a{color:var(--gold);text-decoration:none}
+  .pix{font-family:var(--pix)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 28px;position:relative;z-index:5}
+
+  /* ===== 3D CUBE ===== */
+  .cube{position:relative;transform-style:preserve-3d;transform:rotateX(-24deg) rotateY(-36deg)}
+  .cube .f{position:absolute;top:0;left:0;background-size:cover}
+  .cube .top{transform:rotateX(90deg)}
+  .cube .side{transform:rotateY(90deg)}
+  .cube .front{transform:translateZ(0)}
+  /* generic cube sized by --s */
+  .c3d{--s:64px;width:var(--s);height:var(--s);position:relative;transform-style:preserve-3d}
+  .c3d > span{position:absolute;width:var(--s);height:var(--s);display:block}
+  .c3d .ctop{transform:rotateX(90deg) translateZ(calc(var(--s)/2))}
+  .c3d .cfront{transform:translateZ(calc(var(--s)/2))}
+  .c3d .cright{transform:rotateY(90deg) translateZ(calc(var(--s)/2))}
+
+  /* ===== HERO ===== */
+  header{position:relative;min-height:760px;overflow:hidden;
+    background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 30%,var(--sky3) 55%,var(--sky4) 78%,var(--sky5) 100%)}
+  .stars{position:absolute;inset:0;z-index:1}
+  .star{position:absolute;background:#fff;box-shadow:0 0 6px #fff;animation:twinkle 2.6s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+
+  .psun{position:absolute;left:50%;top:230px;width:150px;height:150px;transform:translateX(-50%);z-index:1;
+    background:
+      linear-gradient(#ffe9a3,#ffe9a3) 0 0/100% 100%;
+    box-shadow:0 0 60px 20px rgba(255,211,77,.55);
+    image-rendering:pixelated;animation:sunbob 5s ease-in-out infinite}
+  .psun::before{content:"";position:absolute;inset:0;
+    background:
+      repeating-linear-gradient(0deg,transparent 0 18px,rgba(255,150,60,.35) 18px 20px),
+      repeating-linear-gradient(90deg,transparent 0 18px,rgba(255,150,60,.35) 18px 20px)}
+  @keyframes sunbob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-16px)}}
+
+  /* pixel clouds */
+  .cloud{position:absolute;z-index:2;background:#fff;opacity:.9;image-rendering:pixelated;
+    box-shadow:24px 0 0 #fff,48px 0 0 #fff,24px -20px 0 #fff,-24px 0 0 #fff}
+  .cloud.c1{top:120px;left:-120px;width:40px;height:20px;animation:drift 34s linear infinite}
+  .cloud.c2{top:210px;left:-160px;width:34px;height:18px;opacity:.75;animation:drift 48s linear infinite}
+  .cloud.c3{top:70px;left:-140px;width:46px;height:22px;opacity:.85;animation:drift 40s linear infinite 6s}
+  @keyframes drift{from{transform:translateX(0)}to{transform:translateX(1260px)}}
+
+  /* floating blocks parallax */
+  .floatblk{position:absolute;z-index:2;animation:floaty 6s ease-in-out infinite}
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-22px) rotate(6deg)}}
+
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0;position:relative;z-index:6}
+  .brand{display:flex;align-items:center;gap:16px}
+  .brand .name{font-family:var(--pix);font-size:17px;color:#fff;text-shadow:3px 3px 0 rgba(0,0,0,.45)}
+  .nav .links{display:flex;gap:26px;font-size:25px}
+  .nav .links a{color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,.4)}
+  .nav .links a:hover{color:var(--gold)}
+  .spin{animation:spin 6s linear infinite}
+  @keyframes spin{from{transform:rotateX(-20deg) rotateY(0)}to{transform:rotateX(-20deg) rotateY(360deg)}}
+
+  .hero{text-align:center;padding:60px 0 120px;position:relative;z-index:5}
+  .badge{display:inline-block;font-family:var(--pix);font-size:11px;color:var(--ink);background:var(--mint);
+    border:3px solid var(--ink);padding:10px 14px;box-shadow:4px 4px 0 rgba(0,0,0,.35);margin-bottom:30px;
+    animation:wob 3s ease-in-out infinite}
+  @keyframes wob{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+  h1.title{font-family:var(--pix);font-size:60px;line-height:1.18;color:#fff;letter-spacing:2px;
+    text-shadow:5px 5px 0 var(--sky2),10px 10px 0 rgba(0,0,0,.35);animation:titlebob 4s ease-in-out infinite}
+  h1.title .plus{color:var(--gold);text-shadow:5px 5px 0 var(--sky4),10px 10px 0 rgba(0,0,0,.35)}
+  @keyframes titlebob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  .sub{font-size:31px;color:#20103a;max-width:720px;margin:28px auto 0;background:rgba(255,255,255,.6);
+    padding:12px 22px;border:3px solid rgba(13,10,26,.35)}
+  .cta{display:flex;gap:20px;justify-content:center;align-items:center;margin-top:40px;flex-wrap:wrap}
+  .btn{font-family:var(--pix);font-size:16px;text-transform:uppercase;letter-spacing:1px;padding:20px 28px;
+    border:4px solid var(--ink);cursor:pointer;display:inline-block;box-shadow:6px 6px 0 rgba(0,0,0,.4);
+    transition:transform .06s,box-shadow .06s}
+  .btn:active{transform:translate(3px,3px);box-shadow:3px 3px 0 rgba(0,0,0,.4)}
+  .btn-dl{background:var(--gold);color:var(--ink);animation:pulse 1.6s ease-in-out infinite}
+  @keyframes pulse{0%,100%{box-shadow:6px 6px 0 rgba(0,0,0,.4)}50%{box-shadow:6px 6px 0 rgba(0,0,0,.4),0 0 26px 6px rgba(255,207,77,.8)}}
+  .btn-dl:hover{background:#ffe07a}
+  .btn-ghost{background:var(--card);color:#fff}
+  .btn-ghost:hover{background:var(--card2)}
+
+  /* fidget hint bubble */
+  .fhint{margin-top:40px;font-size:24px;color:#2a143f}
+  .fhint b{background:var(--gold);padding:2px 10px;border:2px solid var(--ink)}
+
+  /* ground layers (3D-ish) */
+  .ground{position:relative;z-index:4;height:90px;
+    background:
+      linear-gradient(180deg,var(--grass-top) 0 26px,var(--grass-side) 26px 34px,var(--dirt) 34px 70px,var(--dirt-dark) 70px 90px);
+    border-top:4px solid #2b7a33}
+  .ground::before{content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 44px,transparent 44px 48px)}
+
+  /* ===== SECTIONS ===== */
+  section{padding:80px 0;position:relative}
+  .eyebrow{font-family:var(--pix);font-size:12px;color:var(--gold);letter-spacing:2px;margin-bottom:16px}
+  h2{font-family:var(--pix);font-size:28px;color:#fff;line-height:1.35;text-shadow:3px 3px 0 rgba(0,0,0,.4)}
+  .lead{font-size:27px;color:#cabff0;max-width:760px;margin-top:18px}
+
+  /* FIDGET PLAYGROUND */
+  #play{background:linear-gradient(180deg,#140d28,#1b1236)}
+  .toys{display:flex;gap:30px;justify-content:center;align-items:flex-end;margin-top:50px;flex-wrap:wrap;min-height:170px}
+  .toy{cursor:pointer;user-select:none;transition:transform .1s}
+  .toy:hover{transform:scale(1.08)}
+  .toy .c3d{transition:transform .15s}
+  .counter{text-align:center;margin-top:46px}
+  .counter .num{font-family:var(--pix);font-size:40px;color:var(--gold);text-shadow:3px 3px 0 var(--sky4)}
+  .counter .lbl{font-size:24px;color:#9b8fd0;margin-top:8px}
+  .pop{position:fixed;pointer-events:none;z-index:999;font-size:20px}
+
+  /* REQUIREMENTS */
+  #requirements{background:linear-gradient(180deg,#1b1236,#201544)}
+  .req-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:40px}
+  .req{background:var(--card);border:4px solid var(--line);border-top:10px solid var(--sky4);padding:24px 26px 28px;
+    box-shadow:6px 6px 0 rgba(0,0,0,.35);transition:transform .1s}
+  .req:hover{transform:translateY(-6px) rotate(-1deg)}
+  .req .rhead{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+  .req h3{font-family:var(--pix);font-size:14px;color:#fff}
+  .req p{font-size:24px;color:#bcb0e6}
+  .mr{display:inline-block;margin-top:16px;font-family:var(--pix);font-size:11px;background:#1bd96a;color:#06230f;
+    border:3px solid var(--ink);padding:10px 12px;box-shadow:3px 3px 0 rgba(0,0,0,.4)}
+  .mr:hover{background:#2dec7c}
+  .note{margin-top:26px;font-size:23px;color:#8f84bd}
+
+  /* COMPAT */
+  #compat{background:linear-gradient(180deg,#201544,#281a52)}
+  .compat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:40px}
+  .chip{display:block;text-align:center;background:var(--card2);border:4px solid var(--line);padding:26px 16px;
+    box-shadow:6px 6px 0 rgba(0,0,0,.35);transition:transform .12s,border-color .12s}
+  .chip:hover{transform:translateY(-8px) rotate(2deg);border-color:var(--gold)}
+  .chip .cubewrap{display:flex;justify-content:center;margin-bottom:16px}
+  .chip .nm{font-family:var(--pix);font-size:12px;color:#fff}
+  .chip .go{font-size:21px;color:var(--mint);margin-top:8px}
+
+  /* FEATURES */
+  #features{background:linear-gradient(180deg,#281a52,#191030)}
+  .feat{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;margin-top:56px}
+  .feat.rev{direction:rtl}.feat.rev>*{direction:ltr}
+  .feat-copy h3{font-family:var(--pix);font-size:22px;color:var(--gold);line-height:1.35;text-shadow:2px 2px 0 rgba(0,0,0,.4);
+    display:flex;align-items:center;gap:16px}
+  .feat-copy p{font-size:26px;color:#cabff0;margin-top:18px}
+  .fn{list-style:none;margin-top:22px;display:grid;gap:10px}
+  .fn li{font-size:24px;color:#e7dfff;padding-left:30px;position:relative}
+  .fn li::before{content:"◆";position:absolute;left:0;color:var(--sky4)}
+  .term{background:#0c0820;border:4px solid var(--line);box-shadow:8px 8px 0 rgba(0,0,0,.45);transition:transform .1s}
+  .term:hover{transform:translateY(-4px)}
+  .term .bar{display:flex;align-items:center;gap:8px;background:#19112f;border-bottom:4px solid var(--line);padding:12px 14px}
+  .term .bar i{width:14px;height:14px;display:inline-block;border:2px solid #000}
+  .term .bar .t{margin-left:10px;font-family:var(--pix);font-size:10px;color:#9b8fd0}
+  .term .body{padding:20px 22px;font-size:23px;line-height:1.7}
+  .cmd{color:var(--mint)}.arg{color:var(--sky5)}.cmt{color:#7b70a8}.out{color:#dfe9ff}.coin{color:var(--gold)}
+
+  /* DOWNLOAD */
+  #download{background:linear-gradient(180deg,#191030,#6a2fa0 60%,#c23d8e);text-align:center}
+  .dl-box{background:rgba(12,8,32,.6);border:4px solid var(--gold);max-width:760px;margin:0 auto;padding:46px 40px;
+    box-shadow:10px 10px 0 rgba(0,0,0,.4);position:relative}
+  .dl-box .diamond{margin:0 auto 10px}
+  .dl-box .ver{font-family:var(--pix);font-size:38px;color:var(--gold);text-shadow:4px 4px 0 var(--sky4)}
+  .dl-box p{font-size:27px;color:#e6dcff;margin:18px auto 0;max-width:560px}
+  .dl-meta{display:flex;gap:26px;justify-content:center;margin-top:24px;flex-wrap:wrap;font-size:23px;color:#c3b7ea}
+  .dl-meta span{background:rgba(255,255,255,.08);border:2px solid var(--line);padding:6px 14px}
+  .steps{text-align:left;max-width:560px;margin:30px auto 0;font-size:24px;color:#d7ccf5;list-style:none}
+  .steps li{margin:8px 0}
+
+  footer{background:#0b0818;padding:48px 0;text-align:center;border-top:6px solid #2b7a33}
+  footer .fbrand{font-family:var(--pix);font-size:16px;color:var(--gold)}
+  footer p{font-size:22px;color:#8f84bd;margin-top:14px}
+  footer .disc{font-size:20px;color:#5f5880;margin-top:18px;max-width:680px;margin-left:auto;margin-right:auto}
+
+  .bounce{animation:bounce 2.4s ease-in-out infinite}
+  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="stars" id="stars"></div>
+  <div class="psun"></div>
+  <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+
+  <!-- floating 3D blocks -->
+  <div class="floatblk" style="top:150px;left:90px;animation-delay:.4s">
+    <div class="c3d spin" style="--s:54px">
+      <span class="ctop" style="background:#6dd16d"></span>
+      <span class="cright" style="background:#3f7a37"></span>
+      <span class="cfront" style="background:#5aa84f"></span>
+    </div>
+  </div>
+  <div class="floatblk" style="top:420px;right:110px;animation-delay:1.2s">
+    <div class="c3d" style="--s:60px;transform:rotateX(-20deg) rotateY(30deg)">
+      <span class="ctop" style="background:#9ce0ff"></span>
+      <span class="cright" style="background:#4aa0d8"></span>
+      <span class="cfront" style="background:#6cc2f0"></span>
+    </div>
+  </div>
+  <div class="floatblk" style="top:330px;left:60px;animation-delay:2s">
+    <div class="c3d" style="--s:40px;transform:rotateX(-20deg) rotateY(-40deg)">
+      <span class="ctop" style="background:#ffe07a"></span>
+      <span class="cright" style="background:#c99622"></span>
+      <span class="cfront" style="background:#ffcf4d"></span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <nav class="nav">
+      <div class="brand">
+        <div class="c3d spin" style="--s:44px">
+          <span class="ctop" style="background:#ffe07a"></span>
+          <span class="cright" style="background:#c99622"></span>
+          <span class="cfront" style="background:#ffcf4d;display:flex;align-items:center;justify-content:center;font-family:var(--pix);font-size:13px;color:#4a3410">S+</span>
+        </div>
+        <div class="name">SBLG+</div>
+      </div>
+      <div class="links">
+        <a href="#play">Play</a>
+        <a href="#requirements">Setup</a>
+        <a href="#compat">Clients</a>
+        <a href="#features">Features</a>
+        <a href="#download">Download</a>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <div class="badge">★ Fabric 1.21 · Hypixel SkyBlock ★</div>
+      <h1 class="title">SKYBLOCK<br>LEARNERS GUIDE<span class="plus">+</span></h1>
+      <p class="sub">The all-in-one SkyBlock buddy! Snipe the Auction House, crush dungeons, and learn as you play — all from one super clean HUD.</p>
+      <div class="cta">
+        <a class="btn btn-dl" href="https://www.mediafire.com/file/ki5lud5z4tamnf0/SBLG26.2%2B.jar/file" target="_blank" rel="noopener">⬇ Download 26.2+</a>
+        <a class="btn btn-ghost" href="#play">Play Around ▸</a>
+      </div>
+      <div class="fhint">👇 Scroll down and <b>click the blocks</b> to break them!</div>
+    </div>
+  </div>
+</header>
+<div class="ground"></div>
+
+<!-- FIDGET PLAYGROUND -->
+<section id="play">
+  <div class="wrap">
+    <div class="eyebrow" style="text-align:center">TAP · SPIN · BREAK</div>
+    <h2 style="text-align:center">Block Playground</h2>
+    <p class="lead" style="margin:18px auto 0;text-align:center">Click a block to spin it and watch it burst! How many can you break?</p>
+
+    <div class="toys" id="toys">
+      <div class="toy" data-c="#6dd16d,#3f7a37,#5aa84f">
+        <div class="c3d" style="--s:84px;transform:rotateX(-22deg) rotateY(-32deg)">
+          <span class="ctop" style="background:#6dd16d"></span><span class="cright" style="background:#3f7a37"></span><span class="cfront" style="background:#5aa84f"></span>
+        </div>
+      </div>
+      <div class="toy" data-c="#b7b7c4,#6f6f82,#9090a0">
+        <div class="c3d" style="--s:72px;transform:rotateX(-22deg) rotateY(-32deg)">
+          <span class="ctop" style="background:#b7b7c4"></span><span class="cright" style="background:#6f6f82"></span><span class="cfront" style="background:#9090a0"></span>
+        </div>
+      </div>
+      <div class="toy" data-c="#ffe07a,#c99622,#ffcf4d">
+        <div class="c3d" style="--s:96px;transform:rotateX(-22deg) rotateY(-32deg)">
+          <span class="ctop" style="background:#ffe07a"></span><span class="cright" style="background:#c99622"></span><span class="cfront" style="background:#ffcf4d"></span>
+        </div>
+      </div>
+      <div class="toy" data-c="#7ff0d8,#2fae95,#53d6bb">
+        <div class="c3d" style="--s:72px;transform:rotateX(-22deg) rotateY(-32deg)">
+          <span class="ctop" style="background:#7ff0d8"></span><span class="cright" style="background:#2fae95"></span><span class="cfront" style="background:#53d6bb"></span>
+        </div>
+      </div>
+      <div class="toy" data-c="#ff9cc2,#c23d8e,#ff6fa5">
+        <div class="c3d" style="--s:84px;transform:rotateX(-22deg) rotateY(-32deg)">
+          <span class="ctop" style="background:#ff9cc2"></span><span class="cright" style="background:#c23d8e"></span><span class="cfront" style="background:#ff6fa5"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="counter">
+      <div class="num" id="score">0</div>
+      <div class="lbl">blocks broken</div>
+    </div>
+  </div>
+</section>
+
+<!-- REQUIREMENTS -->
+<section id="requirements">
+  <div class="wrap">
+    <div class="eyebrow">BEFORE YOU PLAY</div>
+    <h2>What You Need</h2>
+    <p class="lead">SBLG+ is a Fabric mod. Pop these two into your <b>/mods</b> folder with SBLG+ or the game won't start.</p>
+    <div class="req-grid">
+      <div class="req">
+        <div class="rhead">
+          <div class="c3d bounce" style="--s:40px;transform:rotateX(-20deg) rotateY(-30deg)">
+            <span class="ctop" style="background:#9ce0ff"></span><span class="cright" style="background:#4aa0d8"></span><span class="cfront" style="background:#6cc2f0"></span>
+          </div>
+          <h3>Fabric API</h3>
+        </div>
+        <p>The main building block every Fabric mod needs. Grab the one that matches your Minecraft version.</p>
+        <a class="mr" href="https://modrinth.com/mod/fabric-api" target="_blank" rel="noopener">▸ Get on Modrinth</a>
+      </div>
+      <div class="req">
+        <div class="rhead">
+          <div class="c3d bounce" style="--s:40px;transform:rotateX(-20deg) rotateY(-30deg);animation-delay:.5s">
+            <span class="ctop" style="background:#c9a3ff"></span><span class="cright" style="background:#7a52c9"></span><span class="cfront" style="background:#a074e0"></span>
+          </div>
+          <h3>Fabric Language Kotlin</h3>
+        </div>
+        <p>SBLG+ is made with Kotlin, so this part is required too. Just grab the newest version.</p>
+        <a class="mr" href="https://modrinth.com/mod/fabric-language-kotlin" target="_blank" rel="noopener">▸ Get on Modrinth</a>
+      </div>
+    </div>
+    <p class="note">Client-side only — SBLG+ shows you info and never clicks for you. Needs Fabric Loader and Java 21+.</p>
+  </div>
+</section>
+
+<!-- COMPAT -->
+<section id="compat">
+  <div class="wrap">
+    <div class="eyebrow">WORKS GREAT WITH</div>
+    <h2>Your Favorite Clients</h2>
+    <p class="lead">Using a custom client? SBLG+ fits right in — add it like any other Fabric mod.</p>
+    <div class="compat-grid">
+      <a class="chip" href="https://www.lunarclient.com/" target="_blank" rel="noopener">
+        <div class="cubewrap"><div class="c3d" style="--s:50px;transform:rotateX(-20deg) rotateY(-30deg)"><span class="ctop" style="background:#8fd0ff"></span><span class="cright" style="background:#2f6fb0"></span><span class="cfront" style="background:#4da3ff;display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 48 48"><mask id="luna"><rect width="48" height="48" fill="#fff"/><circle cx="31" cy="19" r="15" fill="#000"/></mask><circle cx="22" cy="24" r="15" fill="#eaf6ff" mask="url(#luna)"/></svg></span></div></div>
+        <div class="nm">Lunar<br>Client</div><div class="go">visit ▸</div>
+      </a>
+      <a class="chip" href="https://modrinth.com/" target="_blank" rel="noopener">
+        <div class="cubewrap"><div class="c3d" style="--s:50px;transform:rotateX(-20deg) rotateY(-30deg)"><span class="ctop" style="background:#5ff0a0"></span><span class="cright" style="background:#149b4c"></span><span class="cfront" style="background:#1bd96a;display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 48 48" fill="none" stroke="#06230f" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M34 24a10 10 0 1 1-4-8"/><path d="M24 24l6.5-4"/><circle cx="24" cy="24" r="2.4" fill="#06230f" stroke="none"/></svg></span></div></div>
+        <div class="nm">Modrinth</div><div class="go">visit ▸</div>
+      </a>
+      <a class="chip" href="https://prismlauncher.org/" target="_blank" rel="noopener">
+        <div class="cubewrap"><div class="c3d" style="--s:50px;transform:rotateX(-20deg) rotateY(-30deg)"><span class="ctop" style="background:#bda3ff"></span><span class="cright" style="background:#5a3bb0"></span><span class="cfront" style="background:#8f6bff;display:flex;align-items:center;justify-content:center"><svg width="36" height="36" viewBox="0 0 48 48" fill="none" stroke-linecap="round"><polygon points="24,11 37,33 11,33" stroke="#fff" stroke-width="3" fill="rgba(255,255,255,.14)"/><line x1="7" y1="21" x2="21" y2="21" stroke="#fff" stroke-width="3"/><line x1="27" y1="21" x2="43" y2="15" stroke="#ff6fa5" stroke-width="2.6"/><line x1="28" y1="24" x2="44" y2="24" stroke="#6fe6f5" stroke-width="2.6"/><line x1="27" y1="27" x2="43" y2="33" stroke="#ffe07a" stroke-width="2.6"/></svg></span></div></div>
+        <div class="nm">Prism<br>Client</div><div class="go">visit ▸</div>
+      </a>
+      <a class="chip" href="https://polyfrost.org/projects/oneclient" target="_blank" rel="noopener">
+        <div class="cubewrap"><div class="c3d" style="--s:50px;transform:rotateX(-20deg) rotateY(-30deg)"><span class="ctop" style="background:#ffb37a"></span><span class="cright" style="background:#c95f1e"></span><span class="cfront" style="background:#ff8c42;display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" fill="none" stroke="#fff" stroke-width="3"/><path d="M20 18l6-3v20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><line x1="18" y1="35" x2="30" y2="35" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg></span></div></div>
+        <div class="nm">OneClient</div><div class="go">visit ▸</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="wrap">
+    <div class="eyebrow">WHAT'S INSIDE</div>
+    <h2>Features</h2>
+
+    <div class="feat">
+      <div class="feat-copy">
+        <h3><span>⚡</span> Auction House Sniper</h3>
+        <p>A live BIN scanner that watches new listings and ranks them by profit the second they drop. SBLG+ flags the deal and lets you jump straight to the auction — you make the final click.</p>
+        <ul class="fn">
+          <li>Super-fast scan of brand-new BIN auctions</li>
+          <li>Profit ranking with a live purse check</li>
+          <li>Pop-up snipe alert + ding when a flip lands</li>
+          <li>Price floor / ceiling filters for your range</li>
+          <li>Optional Discord webhook for top snipes</li>
+          <li>Kill-switch stops chat, sound, and the queue</li>
+        </ul>
+      </div>
+      <div class="term">
+        <div class="bar"><i style="background:#ff5e7e"></i><i style="background:#ffcf4d"></i><i style="background:#1bd96a"></i><span class="t">SBLG+ › sniper</span></div>
+        <div class="body">
+<span class="cmt"># turn the sniper HUD on/off</span><br>
+<span class="cmd">/sblg snipe</span><br><br>
+<span class="cmt"># only show flips above a profit floor</span><br>
+<span class="cmd">/sblg snipe profit</span> <span class="arg">250k</span><br><br>
+<span class="cmt"># cap how much you'll spend per buy</span><br>
+<span class="cmd">/sblg snipe max</span> <span class="arg">10m</span><br><br>
+<span class="cmd">/sblg snipe sound</span> <span class="arg">on</span><br>
+<span class="cmd">/sblg snipe webhook</span> <span class="arg">&lt;url&gt;</span><br><br>
+<span class="out">» Sniper <span class="coin">ON</span> · floor 250k · max 10m</span><br>
+<span class="out">» SNIPE! Hyperion <span class="coin">+1.4m</span> → /viewauction</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="feat rev">
+      <div class="feat-copy">
+        <h3><span>🗝</span> Dungeon Add-ons</h3>
+        <p>Everything you need to run Catacombs cleanly. SBLG+ paints secret routes, predicts your run score live, and keeps your party's health and roles on screen so nobody gets left behind.</p>
+        <ul class="fn">
+          <li>Secret waypoint finder with path lines to chests</li>
+          <li>Live S / S+ score predictor</li>
+          <li>Terminal &amp; device solvers for F7 / M7</li>
+          <li>Blood room &amp; puzzle helpers</li>
+          <li>Party HUD: teammate HP, class, position</li>
+          <li>Mimic ping + leap-menu sorting</li>
+        </ul>
+      </div>
+      <div class="term">
+        <div class="bar"><i style="background:#ff5e7e"></i><i style="background:#ffcf4d"></i><i style="background:#1bd96a"></i><span class="t">SBLG+ › dungeon</span></div>
+        <div class="body">
+<span class="cmt"># open the dungeon add-on menu</span><br>
+<span class="cmd">/sblg dungeon</span><br><br>
+<span class="cmt"># toggle secret waypoints</span><br>
+<span class="cmd">/sblg dg secrets</span> <span class="arg">on</span><br><br>
+<span class="cmd">/sblg dg score</span> <span class="cmt"># live score HUD</span><br>
+<span class="cmd">/sblg dg map</span> <span class="cmt"># mini dungeon map</span><br><br>
+<span class="out">» Secrets <span class="coin">4/7</span> · Crypts 3</span><br>
+<span class="out">» Predicted score: <span class="coin">S+ (305)</span></span><br>
+<span class="out">» Terminal solved · stand clear</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOWNLOAD -->
+<section id="download">
+  <div class="wrap">
+    <div class="dl-box">
+      <div class="diamond bounce" style="display:inline-block">
+        <div class="c3d" style="--s:56px;transform:rotateX(-20deg) rotateY(-30deg)">
+          <span class="ctop" style="background:#aef6ff"></span><span class="cright" style="background:#3bbfd6"></span><span class="cfront" style="background:#6fe6f5"></span>
+        </div>
+      </div>
+      <div class="eyebrow" style="color:var(--mint)">GET THE MOD</div>
+      <div class="ver">SBLG 26.2+</div>
+      <p>The newest release, packed as a Fabric jar. Make sure Fabric API and Fabric Language Kotlin are installed first!</p>
+      <div class="dl-meta"><span>Fabric 1.21</span><span>Client-side</span><span>Java 21+</span></div>
+      <a class="btn btn-dl" style="margin-top:30px;font-size:17px" href="https://www.mediafire.com/file/ki5lud5z4tamnf0/SBLG26.2%2B.jar/file" target="_blank" rel="noopener">⬇ Download SBLG 26.2+.jar</a>
+      <ol class="steps">
+        <li>① Install Fabric Loader for Minecraft 1.21.</li>
+        <li>② Drop Fabric API + Fabric Language Kotlin into /mods.</li>
+        <li>③ Add the SBLG 26.2+.jar to /mods.</li>
+        <li>④ Launch, join SkyBlock, and run <b>/sblg</b>!</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbrand">SBLG+</div>
+    <p>Skyblock Learners Guide+ · Built for Hypixel SkyBlock</p>
+    <p class="disc">Client-side buddy that shows information only — all buying and in-game actions are manual. Not affiliated with Hypixel or Mojang.</p>
+  </div>
+</footer>
+
+<script>
+  // twinkling stars
+  (function(){
+    var s=document.getElementById('stars');
+    for(var i=0;i<60;i++){
+      var d=document.createElement('div'); d.className='star';
+      var sz=(Math.random()<0.2?4:2);
+      d.style.width=sz+'px'; d.style.height=sz+'px';
+      d.style.left=(Math.random()*100)+'%'; d.style.top=(Math.random()*50)+'%';
+      d.style.animationDelay=(Math.random()*2.6)+'s';
+      s.appendChild(d);
+    }
+  })();
+
+  // fidget blocks: click to spin + burst particles + score
+  var score=0, scoreEl=document.getElementById('score');
+  function burst(x,y,colors){
+    var cols=colors.split(',');
+    for(var i=0;i<12;i++){
+      var p=document.createElement('div'); p.className='pop';
+      var sz=6+Math.random()*10;
+      p.style.width=sz+'px'; p.style.height=sz+'px';
+      p.style.background=cols[i%cols.length];
+      p.style.border='2px solid rgba(0,0,0,.4)';
+      p.style.left=x+'px'; p.style.top=y+'px';
+      document.body.appendChild(p);
+      var ang=Math.random()*Math.PI*2, spd=60+Math.random()*120;
+      var dx=Math.cos(ang)*spd, dy=Math.sin(ang)*spd-60;
+      p.animate([
+        {transform:'translate(0,0) rotate(0)',opacity:1},
+        {transform:'translate('+dx+'px,'+(dy+160)+'px) rotate('+(Math.random()*720-360)+'deg)',opacity:0}
+      ],{duration:700+Math.random()*300,easing:'cubic-bezier(.2,.6,.3,1)'});
+      setTimeout((function(el){return function(){el.remove()}})(p),1050);
+    }
+  }
+  document.querySelectorAll('.toy').forEach(function(toy){
+    var cube=toy.querySelector('.c3d');
+    var base=cube.style.transform, turns=0;
+    toy.addEventListener('click',function(e){
+      turns++;
+      cube.style.transform=base+' rotateY('+(turns*180)+'deg) rotateX('+(turns*90)+'deg)';
+      var r=toy.getBoundingClientRect();
+      burst(r.left+r.width/2, r.top+r.height/2, toy.dataset.c);
+      score++; scoreEl.textContent=score;
+      scoreEl.animate([{transform:'scale(1)'},{transform:'scale(1.4)'},{transform:'scale(1)'}],{duration:260});
+    });
+  });
+
+  // subtle parallax on floating blocks
+  window.addEventListener('mousemove',function(e){
+    var mx=(e.clientX/window.innerWidth-.5), my=(e.clientY/window.innerHeight-.5);
+    document.querySelectorAll('.floatblk').forEach(function(b,i){
+      var f=(i+1)*10;
+      b.style.marginLeft=(mx*f)+'px'; b.style.marginTop=(my*f)+'px';
+    });
+  });
+</script>
+</body>
+</html>
