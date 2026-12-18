@@ -1,127 +1,622 @@
-<!DOCTYPE html>
-<!-- saved from url=(0021)https://skyblocklearnersguide.net/ -->
-<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Frostveil — QoL Scripting Software</title>
-  <meta name="description" content="A premium QoL scripting tool for 26.1.2. $20. One time.">
-  <meta property="og:title" content="Frostveil">
-  <meta property="og:description" content="$20. One time.">
-  <meta property="og:url" content="https://skyblocklearnersguide.net/">
-  <meta property="og:image" content="https://skyblocklearnersguide.net/assets/logo-256.png">
-  <meta name="twitter:card" content="summary">
-  <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#0b0b0c">
-  <link rel="icon" type="image/png" href="https://skyblocklearnersguide.net/assets/logo-256.png">
-  <link rel="stylesheet" href="./site.css">
-  <link rel="stylesheet" href="./gui.css">
+  <meta name="theme-color" content="#050505">
+  <meta name="description" content="Frostveil is coming soon. A Minecraft toolkit for market signals, spatial awareness, automation, and Lua-powered AI.">
+  <link rel="icon" type="image/svg+xml" href="frostveil-icon.svg">
+  <title>Frostveil — Coming soon</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f5f5f5;
+      --muted: #8c8c8c;
+      --soft: #bcbcbc;
+      --line: rgba(255,255,255,.12);
+      --panel: #0a0a0a;
+      --black: #000;
+      --font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--black); }
+    body { margin: 0; color: var(--ink); background: #000; font-family: var(--font); overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    .shell { width: min(1320px, calc(100% - 72px)); margin: 0 auto; }
+    .topbar { height: 84px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); position: absolute; z-index: 3; top: 0; left: 0; right: 0; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; letter-spacing: .14em; font-size: 12px; font-weight: 700; text-transform: uppercase; }
+    .brand-mark { width: 30px; height: 30px; display: block; }
+    .nav { display: flex; gap: clamp(18px, 3vw, 42px); align-items: center; color: #a8a8a8; font: 10px var(--mono); text-transform: uppercase; letter-spacing: .1em; }
+    .nav a { transition: color .2s ease; }
+    .nav a:hover { color: white; }
+    .nav-note { color: #eee; border: 1px solid var(--line); padding: 10px 13px; }
+    .hero { min-height: 780px; height: min(100vh, 1000px); max-height: 1040px; position: relative; overflow: hidden; display: flex; align-items: center; border-bottom: 1px solid var(--line); }
+    .hero::after { content: ""; position: absolute; width: min(850px, 75vw); height: min(850px, 75vw); right: -14%; top: 8%; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.085), rgba(255,255,255,.02) 34%, transparent 68%); filter: blur(12px); }
+    #heroScene { position: absolute; inset: 0 0 0 35%; width: 65%; height: 100%; opacity: .92; z-index: 1; }
+    .hero-content { position: relative; z-index: 2; padding-top: 74px; max-width: 820px; }
+    .eyebrow { display: flex; align-items: center; gap: 12px; color: var(--soft); font: 10px var(--mono); letter-spacing: .16em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 26px; height: 1px; background: #eee; }
+    h1 { font-size: clamp(66px, 10.2vw, 142px); line-height: .84; letter-spacing: -.095em; font-weight: 500; margin: 30px 0 29px; max-width: 860px; }
+    h1 span { display: block; color: #737373; }
+    .hero-copy { color: #aaa; max-width: 430px; font-size: 15px; line-height: 1.8; margin: 0 0 34px 3px; }
+    .hero-actions { display: flex; gap: 12px; align-items: center; }
+    .download-note { margin:14px 0 0 3px; color:#727272; font:9px var(--mono); letter-spacing:.04em; }
+    .button { min-height: 45px; display: inline-flex; align-items: center; justify-content: center; padding: 0 17px; font: 10px var(--mono); letter-spacing: .09em; text-transform: uppercase; transition: background .2s, color .2s, border-color .2s; }
+    .button-primary { color: #050505; background: #f1f1f1; border: 1px solid #f1f1f1; }
+    .button-primary:hover { background: #cfcfcf; border-color: #cfcfcf; }
+    .button-quiet { border: 1px solid var(--line); color: #c7c7c7; gap: 15px; }
+    .button-quiet:hover { border-color: #aaa; color: #fff; }
+    .button-quiet b { font-size: 16px; font-weight: 400; }
+    .hero-index { position: absolute; z-index: 2; bottom: 31px; left: 0; right: 0; display: flex; justify-content: space-between; color: #777; font: 9px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .hero-index span:last-child { display: flex; align-items: center; gap: 10px; }
+    .pulse { width: 5px; height: 5px; border-radius: 50%; background: #fff; box-shadow: 0 0 12px rgba(255,255,255,.75); animation: pulse 2.2s infinite; }
+    @keyframes pulse { 50% { opacity: .25; box-shadow: 0 0 2px rgba(255,255,255,.3); } }
+    .manifesto { padding: 123px 0 116px; border-bottom: 1px solid var(--line); }
+    .manifesto-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8vw; align-items: end; }
+    .section-kicker { color: #777; font: 10px var(--mono); letter-spacing: .16em; text-transform: uppercase; margin-bottom: 25px; }
+    .manifesto h2 { font-size: clamp(36px, 5vw, 66px); font-weight: 450; letter-spacing: -.07em; line-height: 1.02; margin: 0; max-width: 620px; }
+    .manifesto p { max-width: 400px; color: #929292; font-size: 14px; line-height: 1.9; margin: 0 0 3px auto; }
+    .earth-tour { padding: 42px 0 72px; border-bottom: 1px solid var(--line); background:#000; }
+    .tour-head { display:flex; justify-content:space-between; align-items:end; gap:30px; margin-bottom:35px; }
+    .tour-head h2 { font-size:clamp(42px,6vw,78px); letter-spacing:-.08em; line-height:.92; font-weight:450; margin:0; }
+    .tour-head p { color:#929292; max-width:320px; font-size:13px; line-height:1.8; margin:0; }
+    .tour-stage { min-height:620px; display:block; position:relative; background:#000; overflow:hidden; }
+    .tour-globe-wrap { min-height:620px; position:relative; display:grid; place-items:center; perspective:1000px; overflow:hidden; }
+    .tour-globe { width:min(76vw,600px); aspect-ratio:1; border-radius:50%; position:relative; transform-style:preserve-3d; will-change:transform; filter:drop-shadow(0 0 22px rgba(255,255,255,.08)); cursor:grab; touch-action:none; }
+    .tour-earth-canvas { position:absolute; inset:0; width:100%; height:100%; border-radius:50%; }
+    .tour-globe.dragging { cursor:grabbing; }
+    .tour-globe::before { content:""; position:absolute; inset:0; border-radius:50%; opacity:.35; background-image:radial-gradient(#fff .8px,transparent 1.5px); background-size:9px 9px; mask-image:radial-gradient(ellipse at center,#000 48%,transparent 72%); }
+    .tour-globe svg { position:absolute; inset:8% 0; width:100%; height:84%; filter:drop-shadow(0 0 6px #aaa); }
+    .tour-node { position:absolute; z-index:3; width:10px; height:10px; border:1px solid #fff; border-radius:50%; background:#fff; color:white; cursor:pointer; transform:translate(-50%,-50%); box-shadow:0 0 12px rgba(255,255,255,.55); transition:opacity .25s, scale .25s; padding:0; }
+    .tour-node.active { box-shadow:0 0 0 5px rgba(255,255,255,.12),0 0 18px #fff; }
+    .tour-node.feature-node { width:auto; height:auto; min-height:22px; border:0; border-radius:0; background:transparent; box-shadow:none; padding:0 0 0 16px; font:10px var(--mono); letter-spacing:.09em; text-transform:uppercase; white-space:nowrap; text-shadow:0 1px 5px #000,0 0 10px #000; }
+    .tour-node.feature-node::after { content:""; position:absolute; left:0; top:50%; width:8px; height:8px; border-radius:50%; background:white; transform:translateY(-50%); box-shadow:0 0 12px #fff; }
+    .tour-node.feature-node.active { color:#fff; text-shadow:0 0 12px #fff; }
+    .node-market { left:29%; top:37%; } .node-render { left:55%; top:42%; } .node-auto { left:59%; top:65%; } .node-ai { left:77%; top:48%; }
+    .tour-graph { height:105px; margin-top:18px; border:1px solid rgba(255,255,255,.12); background:radial-gradient(ellipse,#131313,#070707); }
+    .tour-graph canvas { width:100%; height:100%; display:block; }
+    .tour-hint { margin-top:13px; color:#686868; font:9px var(--mono); letter-spacing:.1em; text-transform:uppercase; }
+    .tour-side { display:none; }
+    .tour-count { font:10px var(--mono); color:#777; letter-spacing:.12em; }
+    .tour-side h3 { font-size:35px; line-height:.95; letter-spacing:-.07em; font-weight:450; margin:14px 0; }
+    .tour-side p { color:#999; font-size:13px; line-height:1.8; margin:0; }
+    .tour-controls { display:flex; gap:9px; margin-top:26px; }
+    .tour-controls button { border:1px solid var(--line); color:#eee; background:#0b0b0b; min-height:42px; padding:0 13px; font:9px var(--mono); letter-spacing:.08em; text-transform:uppercase; cursor:pointer; }
+    .tour-controls button:hover { background:#eee; color:#050505; }
+    .tour-dots { display:flex; gap:8px; margin-top:19px; }
+    .tour-dots i { width:20px; height:2px; background:#3d3d3d; transition:background .25s; }
+    .tour-dots i.active { background:#fff; }
+    @keyframes node-pulse { 50% { box-shadow:0 0 0 7px rgba(255,255,255,.08),0 0 22px rgba(255,255,255,.5); } }
+    .feature { border-bottom: 1px solid var(--line); min-height: 720px; display: grid; grid-template-columns: 1fr 1fr; gap: 7.5vw; align-items: center; padding: 108px 0; position: relative; }
+    .feature:nth-of-type(even) .feature-visual { order: 2; }
+    .feature:nth-of-type(even) .feature-copy { order: 1; }
+    .feature-copy { max-width: 470px; }
+    .feature-num { font: 10px var(--mono); color: #777; letter-spacing: .12em; margin-bottom: 26px; display: flex; align-items: center; gap: 13px; }
+    .feature-num::after { content: ""; width: 33px; height: 1px; background: #4b4b4b; }
+    .feature h2 { font-weight: 450; font-size: clamp(42px, 5.1vw, 72px); line-height: .95; letter-spacing: -.08em; margin: 0 0 24px; }
+    .feature h2 span { color: #707070; }
+    .feature-copy p { color: #9a9a9a; font-size: 14px; line-height: 1.85; max-width: 380px; margin: 0; }
+    .feature-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 29px; }
+    .tag { border: 1px solid rgba(255,255,255,.13); padding: 8px 10px; font: 9px var(--mono); color: #a0a0a0; letter-spacing: .05em; text-transform: uppercase; }
+    .feature-visual { height: 500px; min-width: 0; background: radial-gradient(ellipse at 50% 48%, #111 0, #080808 45%, #050505 72%); border: 1px solid rgba(255,255,255,.09); position: relative; overflow: hidden; }
+    .feature-visual::before { content: ""; position: absolute; inset: 0; opacity: .55; background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px); background-size: 40px 40px; mask-image: linear-gradient(transparent,black 18%,black 82%,transparent); }
+    .scene { width: 100%; height: 100%; position: absolute; inset: 0; z-index: 1; }
+    .scene-base { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+    .market-base { display: grid; place-items: center; perspective: 900px; }
+    .market-wire { position: absolute; width: 255px; height: 120px; border: 1px solid rgba(255,255,255,.24); border-radius: 50%; transform: rotate(-24deg); animation: orbit-turn 24s linear infinite; }
+    .market-wire.wide { width: 350px; height: 150px; transform: rotate(38deg); border-color: rgba(255,255,255,.12); animation-duration: 32s; animation-direction: reverse; }
+    .market-cube { width: 136px; height: 136px; position: relative; transform-style: preserve-3d; animation: cube-turn 23s linear infinite; }
+    .market-cube i { position: absolute; inset: 0; border: 1px solid rgba(255,255,255,.31); background: linear-gradient(135deg,rgba(255,255,255,.055),transparent 58%); }
+    .market-cube i:nth-child(1) { transform: translateZ(68px); }
+    .market-cube i:nth-child(2) { transform: rotateY(180deg) translateZ(68px); }
+    .market-cube i:nth-child(3) { transform: rotateY(90deg) translateZ(68px); }
+    .market-cube i:nth-child(4) { transform: rotateY(-90deg) translateZ(68px); }
+    .market-cube i:nth-child(5) { transform: rotateX(90deg) translateZ(68px); }
+    .market-cube i:nth-child(6) { transform: rotateX(-90deg) translateZ(68px); }
+    .market-beacon { position: absolute; width: 6px; height: 6px; left: 50%; top: 50%; border-radius: 50%; background: #fff; box-shadow: 0 0 16px 4px rgba(255,255,255,.38); animation: beacon-drift 6s ease-in-out infinite; }
+    .earth-base { display: grid; place-items: center; }
+    .earth-orbit { position: absolute; width: min(76%,390px); aspect-ratio: 2.6; border: 1px solid rgba(255,255,255,.16); border-radius: 50%; transform: rotate(-29deg); animation: orbit-turn 28s linear infinite; }
+    .earth-orbit.second { width: min(83%,435px); aspect-ratio: 2.2; transform: rotate(42deg); border-color: rgba(255,255,255,.09); animation-direction: reverse; animation-duration: 36s; }
+    .earth-sphere { width: min(62%,320px); aspect-ratio: 1; position: relative; overflow: hidden; border-radius: 50%; background: radial-gradient(circle at 34% 32%,#323232 0, #111 43%,#050505 76%); box-shadow: inset -26px -5px 38px rgba(0,0,0,.95), inset 8px 5px 30px rgba(255,255,255,.10), 0 0 42px rgba(255,255,255,.075); animation: earth-spin 34s linear infinite, globe-breathe 7s ease-in-out infinite; transform-style: preserve-3d; }
+    .earth-sphere::before { content: ""; position: absolute; inset: 0; z-index: 1; opacity: .52; background-image: radial-gradient(rgba(255,255,255,.8) .8px,transparent 1.65px); background-size: 8px 8px; mask-image: radial-gradient(ellipse at 48% 48%,#000 42%,transparent 70%); }
+    .earth-sphere svg { position: absolute; inset: 9% 0; width: 100%; height: 82%; opacity: .78; filter: drop-shadow(0 0 5px rgba(255,255,255,.17)); }
+    .route-base { display: grid; place-items: center; perspective: 800px; }
+    .route-plane { width: min(62%,330px); aspect-ratio: 1; position: relative; transform: rotateX(58deg) rotateZ(-34deg); transform-style: preserve-3d; background-image: linear-gradient(rgba(255,255,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.14) 1px,transparent 1px); background-size: 12.5% 12.5%; border: 1px solid rgba(255,255,255,.24); box-shadow: 22px 27px 50px rgba(0,0,0,.8); animation: route-float 6s ease-in-out infinite; }
+    .route-plane::before { content: ""; position: absolute; inset: 0; transform: translateZ(-22px) translate(14px,18px); border: 1px solid rgba(255,255,255,.17); background: rgba(255,255,255,.018); }
+    .route-plane svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .ai-base { display: grid; place-items: center; perspective: 800px; }
+    .ai-cage { width: min(78%,420px); height: 76%; position: relative; transform-style: preserve-3d; animation: network-turn 20s linear infinite; }
+    .ai-cage svg { width: 100%; height: 100%; overflow: visible; }
+    .ai-orbit { position: absolute; width: 88%; height: 30%; border: 1px solid rgba(255,255,255,.15); border-radius: 50%; top: 35%; left: 6%; transform: rotateX(62deg) rotate(-12deg); }
+    @keyframes orbit-turn { to { transform: rotate(336deg); } }
+    @keyframes cube-turn { to { transform: rotateX(384deg) rotateY(388deg) rotateZ(20deg); } }
+    @keyframes beacon-drift { 50% { transform: translate(74px,-41px); opacity: .45; } }
+    @keyframes earth-spin { from { transform: rotateY(-18deg) rotateX(-4deg); } to { transform: rotateY(342deg) rotateX(-4deg); } }
+    @keyframes globe-breathe { 50% { box-shadow: inset -32px -9px 44px rgba(0,0,0,.96), inset 10px 7px 32px rgba(255,255,255,.15), 0 0 55px rgba(255,255,255,.12); } }
+    @keyframes route-float { 50% { translate: 0 -8px; } }
+    @keyframes network-turn { to { transform: rotateY(360deg); } }
+    .visual-label { position: absolute; z-index: 2; left: 20px; top: 19px; font: 9px var(--mono); letter-spacing: .12em; color: #8e8e8e; text-transform: uppercase; }
+    .visual-coord { position: absolute; z-index: 2; right: 20px; top: 19px; color: #646464; font: 9px var(--mono); }
+    .visual-foot { position: absolute; z-index: 2; inset: auto 20px 17px; display: flex; justify-content: space-between; color: #777; font: 9px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .hud-card { position: absolute; z-index: 2; width: 148px; padding: 13px; border: 1px solid rgba(255,255,255,.16); background: rgba(7,7,7,.76); backdrop-filter: blur(8px); }
+    .hud-card small { display: block; color: #777; font: 8px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .hud-card strong { display: block; margin-top: 8px; font: 16px var(--mono); font-weight: 400; letter-spacing: -.04em; }
+    .hud-card em { color: #a0a0a0; font: 9px var(--mono); font-style: normal; }
+    .hud-one { top: 22%; left: 6%; }
+    .hud-two { bottom: 19%; right: 6%; }
+    .globe-callout { position: absolute; right: 7%; top: 28%; z-index: 2; border-left: 1px solid #ddd; padding: 8px 0 8px 12px; color: #bcbcbc; font: 9px var(--mono); line-height: 1.8; letter-spacing: .07em; text-transform: uppercase; }
+    .globe-callout strong { color: white; display: block; font-size: 11px; font-weight: 400; }
+    .lua-window { position: absolute; z-index: 2; left: 7%; bottom: 16%; width: 165px; border: 1px solid rgba(255,255,255,.17); background: rgba(5,5,5,.8); padding: 11px 13px; color: #b5b5b5; font: 9px/1.85 var(--mono); }
+    .lua-window .lua-head { color: #777; font-size: 8px; letter-spacing: .1em; border-bottom: 1px solid var(--line); padding-bottom: 7px; margin-bottom: 7px; }
+    .lua-window .white { color: #fff; }
+    .finale { padding: 88px 0 33px; }
+    .finale-top { display: flex; justify-content: space-between; align-items: end; padding-bottom: 55px; }
+    .finale h2 { font-size: clamp(40px, 6.5vw, 90px); line-height: .9; letter-spacing: -.09em; font-weight: 450; margin: 0; }
+    .finale h2 span { color: #696969; }
+    .footer-line { padding-top: 17px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; color: #696969; font: 9px var(--mono); text-transform: uppercase; letter-spacing: .1em; }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .8s cubic-bezier(.2,.7,.25,1), transform .8s cubic-bezier(.2,.7,.25,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal.delay-1 { transition-delay: .12s; }
+    .reveal.delay-2 { transition-delay: .22s; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto !important; } }
+    @media (max-width: 800px) {
+      .shell { width: min(100% - 40px, 620px); }
+      .topbar { height: 70px; }
+      .nav { gap: 13px; font-size: 8px; }
+      .nav a:nth-child(2), .nav a:nth-child(3) { display: none; }
+      .nav-note { padding: 8px 9px; }
+      .hero { height: 790px; min-height: 700px; max-height: 95svh; align-items: flex-end; padding-bottom: 115px; }
+      #heroScene { inset: 0 -20% 12% 5%; width: 115%; height: 70%; opacity: .58; }
+      .hero-content { padding-top: 120px; }
+      h1 { font-size: clamp(65px, 15vw, 110px); margin: 24px 0; }
+      .hero-copy { font-size: 13px; max-width: 360px; }
+      .manifesto { padding: 80px 0; }
+      .manifesto-grid { grid-template-columns: 1fr; gap: 28px; }
+      .manifesto p { margin-left: 0; }
+      .feature { min-height: 0; padding: 72px 0; grid-template-columns: 1fr; gap: 34px; }
+      .earth-tour { padding:72px 0; }
+      .tour-head { display:block; }
+      .tour-head p { margin-top:22px; }
+      .tour-stage { min-height:430px; }
+      .tour-globe-wrap { min-height:430px; }
+      .tour-globe { width:min(86vw,390px); }
+      .feature:nth-of-type(even) .feature-visual, .feature:nth-of-type(even) .feature-copy { order: initial; }
+      .feature-copy { max-width: 520px; }
+      .feature-visual { height: min(105vw, 450px); }
+      .hud-one { left: 4%; top: 22%; }
+      .hud-two { right: 4%; bottom: 15%; }
+      .globe-callout { right: 4%; top: 14%; }
+      .lua-window { left: 4%; bottom: 12%; }
+      .finale { padding-top: 68px; }
+    }
+    @media (max-width: 430px) {
+      .brand { font-size: 10px; }
+      .brand-mark { width: 26px; height: 26px; }
+      .hero-index { font-size: 8px; }
+      .feature h2 { font-size: 48px; }
+      .hud-card { transform: scale(.82); transform-origin: top left; }
+      .hud-two { transform-origin: bottom right; }
+      .finale-top { display: block; }
+      .finale-top .button { margin-top: 27px; }
+      .footer-line { gap: 20px; font-size: 8px; }
+    }
+  </style>
 </head>
 <body>
-
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="https://skyblocklearnersguide.net/"><img src="./logo.svg" alt="">Frostveil</a>
-    <nav class="nav">
-      
-      <a class="text-link" data-cfg-href="discordInvite" href="https://discord.gg/6w8JKFB6mZ" target="_blank" rel="noopener">Discord</a>
-      <a class="cta" href="https://skyblocklearnersguide.net/#buy">Buy</a>
+  <header class="topbar shell">
+    <a class="brand reveal" href="#top" aria-label="Frostveil home"><img class="brand-mark" src="frostveil-icon.svg" alt=""> Frostveil</a>
+    <nav class="nav reveal delay-1" aria-label="Feature navigation">
+      <a href="#sniping">01 / Sniping</a><a href="#rendering">02 / Rendering</a><a href="#automation">03 / Automation</a><a href="#ai">04 / AI</a>
+      <span class="nav-note">The unseen, mapped</span>
     </nav>
-  </div>
-</header>
-
-<main>
-
-  <section class="hero">
-    <div class="wrap">
-      <h1>Frostveil</h1>
-      <p>A Premium Qol Scripting Software for 26.1.2, On Windows and Linux.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="https://skyblocklearnersguide.net/#buy">Buy</a>
-        <a class="btn btn-ghost" data-cfg-href="discordInvite" href="https://discord.gg/6w8JKFB6mZ" target="_blank" rel="noopener">Discord</a>
-      </div>
-      <div class="shot">
-        <div class="ag-stage"><div class="ag-scale" style="transform: scale(0.893694);"><div class="ag drawer-open" style="--panel: rgba(8,16,21,0.910); --panel-border: rgba(128,166,186,0.380); --rail: rgba(8,16,21,0.949); --rail-divider: rgba(37,56,64,0.851); --work-top: rgba(30,45,51,0.800); --work-bottom: rgba(8,16,21,0.902); --row: rgba(16,28,35,0.910); --row-hover: rgba(18,32,39,0.961); --row-active: rgba(20,34,41,0.980); --row-border: #1a2b33; --row-border-hover: #364349; --row-border-active: #576166; --drawer: rgba(12,22,28,0.984); --drawer-border: #28363c; --hairline: rgba(33,47,54,0.851); --field: #111e25; --field-hover: #15242b; --field-border: #2c3a40; --field-border-active: #525d62; --field-glow: #5e7984; --menu: #17272e; --menu-border: #3a474d; --menu-row-hover: #28363c; --menu-row-selected: #445055; --track: #14232a; --track-border: #313e44; --knob: #778084; --accent: #9bc7d8; --accent-0: rgba(155,199,216,0.000); --accent-16: rgba(155,199,216,0.161); --accent-28: rgba(155,199,216,0.278); --accent-30: rgba(155,199,216,0.302); --accent-75: rgba(155,199,216,0.749); --on-accent: #15171A; --m: 1;"><aside class="ag-rail"><div class="ag-brand"><img class="ag-logo" src="./logo.svg" alt="" draggable="false"><span class="ag-word">FROSTVEIL</span></div><div class="ag-rule"></div><nav class="ag-cats"><div class="ag-glider" style="transform: translateY(0px);"></div><button class="ag-cat on" type="button"><span>Render</span></button></nav><div class="ag-foot"><div class="ag-rule"></div><button class="ag-cat ag-settings" type="button"><span>Settings</span></button></div></aside><section class="ag-work"><header class="ag-head"><div class="ag-heading"><div class="ag-kicker">Category</div><div class="ag-title">Render</div></div><div class="ag-search"><svg class="ag-glass" viewBox="0 0 27 32" width="27" height="32" aria-hidden="true"><circle cx="13" cy="15.12" r="4.18"></circle><line x1="15.97" y1="18.2" x2="18.72" y2="20.95"></line></svg><input type="text" placeholder="Search modules" spellcheck="false" autocomplete="off" maxlength="48" aria-label="Search modules"><button class="ag-clear" type="button" aria-label="Clear search"><svg class="" viewBox="0 0 22 32" width="22" height="32" aria-hidden="true"><line x1="4.5" y1="11.5" x2="13.5" y2="20.5"></line><line x1="13.5" y1="11.5" x2="4.5" y2="20.5"></line></svg></button></div></header><div class="ag-body"><div class="ag-scroll"><div class="ag-content"><div class="ag-grid"><div class="ag-card" data-module="ArrayList" style="--i: 0;"><span class="ag-name">ArrayList</span><button class="ag-switch" type="button" aria-label="ArrayList" aria-pressed="false"><i></i></button></div><div class="ag-card" data-module="Aspect Ratio" style="--i: 1;"><span class="ag-name">Aspect Ratio</span><button class="ag-switch" type="button" aria-label="Aspect Ratio" aria-pressed="false"><i></i></button></div><div class="ag-card" data-module="Block ESP" style="--i: 2;"><span class="ag-name">Block ESP</span><button class="ag-switch" type="button" aria-label="Block ESP" aria-pressed="false"><i></i></button></div><div class="ag-card on" data-module="Camera" style="--i: 3;"><span class="ag-name">Camera</span><button class="ag-switch on" type="button" aria-label="Camera" aria-pressed="true"><i></i></button></div><div class="ag-card on" data-module="Chat" style="--i: 4;"><span class="ag-name">Chat</span><button class="ag-switch on" type="button" aria-label="Chat" aria-pressed="true"><i></i></button></div><div class="ag-card" data-module="Chat In GUI" style="--i: 5;"><span class="ag-name">Chat In GUI</span><button class="ag-switch" type="button" aria-label="Chat In GUI" aria-pressed="false"><i></i></button></div><div class="ag-card" data-module="Crystal Hollows Map" style="--i: 6;"><span class="ag-name">Crystal Hollows Map</span><button class="ag-switch" type="button" aria-label="Crystal Hollows Map" aria-pressed="false"><i></i></button></div><div class="ag-card" data-module="Custom Cape" style="--i: 6;"><span class="ag-name">Custom Cape</span><button class="ag-switch" type="button" aria-label="Custom Cape" aria-pressed="false"><i></i></button></div><div class="ag-card on" data-module="Custom Inventory" style="--i: 6;"><span class="ag-name">Custom Inventory</span><button class="ag-switch on" type="button" aria-label="Custom Inventory" aria-pressed="true"><i></i></button></div><div class="ag-card on" data-module="Custom Sky" style="--i: 6;"><span class="ag-name">Custom Sky</span><button class="ag-switch on" type="button" aria-label="Custom Sky" aria-pressed="true"><i></i></button></div><div class="ag-card on" data-module="Fairy Souls" style="--i: 6;"><span class="ag-name">Fairy Souls</span><button class="ag-switch on" type="button" aria-label="Fairy Souls" aria-pressed="true"><i></i></button></div><div class="ag-card" data-module="Freecam" style="--i: 6;"><span class="ag-name">Freecam</span><button class="ag-switch" type="button" aria-label="Freecam" aria-pressed="false"><i></i></button></div><div class="ag-card on" data-module="Freelook" style="--i: 6;"><span class="ag-name">Freelook</span><button class="ag-switch on" type="button" aria-label="Freelook" aria-pressed="true"><i></i></button></div><div class="ag-card" data-module="Fullbright" style="--i: 6;"><span class="ag-name">Fullbright</span><button class="ag-switch" type="button" aria-label="Fullbright" aria-pressed="false"><i></i></button></div><div class="ag-card" data-module="Hand" style="--i: 6;"><span class="ag-name">Hand</span><button class="ag-switch" type="button" aria-label="Hand" aria-pressed="false"><i></i></button></div><div class="ag-card" data-module="Hotbar" style="--i: 6;"><span class="ag-name">Hotbar</span><button class="ag-switch" type="button" aria-label="Hotbar" aria-pressed="false"><i></i></button></div><div class="ag-card" data-module="Info" style="--i: 6;"><span class="ag-name">Info</span><button class="ag-switch" type="button" aria-label="Info" aria-pressed="false"><i></i></button></div><div class="ag-card" data-module="Inventory HUD" style="--i: 6;"><span class="ag-name">Inventory HUD</span><button class="ag-switch" type="button" aria-label="Inventory HUD" aria-pressed="false"><i></i></button></div><div class="ag-card" data-module="Item ESP" style="--i: 6;"><span class="ag-name">Item ESP</span><button class="ag-switch" type="button" aria-label="Item ESP" aria-pressed="false"><i></i></button></div><div class="ag-card" data-module="Mask Timers" style="--i: 6;"><span class="ag-name">Mask Timers</span><button class="ag-switch" type="button" aria-label="Mask Timers" aria-pressed="false"><i></i></button></div><div class="ag-card" data-module="Mob ESP" style="--i: 6;"><span class="ag-name">Mob ESP</span><button class="ag-switch" type="button" aria-label="Mob ESP" aria-pressed="false"><i></i></button></div><div class="ag-card" data-module="Music Overlay" style="--i: 6;"><span class="ag-name">Music Overlay</span><button class="ag-switch" type="button" aria-label="Music Overlay" aria-pressed="false"><i></i></button></div><div class="ag-card" data-module="Player ESP" style="--i: 6;"><span class="ag-name">Player ESP</span><button class="ag-switch" type="button" aria-label="Player ESP" aria-pressed="false"><i></i></button></div><div class="ag-card active" data-module="Post Processing" style="--i: 6;"><span class="ag-name">Post Processing</span><button class="ag-switch" type="button" aria-label="Post Processing" aria-pressed="false"><i></i></button></div><div class="ag-card" data-module="QoL Visuals" style="--i: 6;"><span class="ag-name">QoL Visuals</span><button class="ag-switch" type="button" aria-label="QoL Visuals" aria-pressed="false"><i></i></button></div><div class="ag-card" data-module="Scoreboard" style="--i: 6;"><span class="ag-name">Scoreboard</span><button class="ag-switch" type="button" aria-label="Scoreboard" aria-pressed="false"><i></i></button></div><div class="ag-card" data-module="Show Rotations" style="--i: 6;"><span class="ag-name">Show Rotations</span><button class="ag-switch" type="button" aria-label="Show Rotations" aria-pressed="false"><i></i></button></div><div class="ag-card" data-module="Speed Meter" style="--i: 6;"><span class="ag-name">Speed Meter</span><button class="ag-switch" type="button" aria-label="Speed Meter" aria-pressed="false"><i></i></button></div><div class="ag-card" data-module="Structure Finder" style="--i: 6;"><span class="ag-name">Structure Finder</span><button class="ag-switch" type="button" aria-label="Structure Finder" aria-pressed="false"><i></i></button></div><div class="ag-card" data-module="Target HUD" style="--i: 6;"><span class="ag-name">Target HUD</span><button class="ag-switch" type="button" aria-label="Target HUD" aria-pressed="false"><i></i></button></div><div class="ag-card" data-module="Trail" style="--i: 6;"><span class="ag-name">Trail</span><button class="ag-switch" type="button" aria-label="Trail" aria-pressed="false"><i></i></button></div></div></div></div><div class="ag-thumb" style="opacity: 1; height: 236.447px; transform: translateY(284.553px);"></div></div><aside class="ag-drawer"><div class="ag-dhead"><div class="ag-kicker">Feature Settings</div><div class="ag-dtitle" title="Post Processing">Post Processing</div><div class="ag-dbtns"><button class="ag-btn" type="button">Reset</button><button class="ag-btn armed" type="button">Close</button></div></div><div class="ag-ddesc">Controls different post processing effects for client elements</div><div class="ag-dbody"><div class="ag-dscroll"><div class="ag-drows"><div class="ag-row ag-number"><div class="ag-line"><span class="ag-label">Blur Iterations</span><span class="ag-value">2</span></div><div class="ag-slider"><i class="ag-fill" style="width: calc(14.2857% + 3.75px);"></i><b class="ag-knob" style="left: calc(14.2857% + 3.75px);"></b></div></div><div class="ag-row ag-number"><div class="ag-line"><span class="ag-label">Blur Offset</span><span class="ag-value">3.0</span></div><div class="ag-slider"><i class="ag-fill" style="width: calc(22.2222% + 2.91667px);"></i><b class="ag-knob" style="left: calc(22.2222% + 2.91667px);"></b></div></div><div class="ag-row ag-mode"><div class="ag-line"><span class="ag-label">HUD refresh</span></div><button class="ag-field ag-select" type="button"><span>120 Hz</span><i class="ag-chev down"></i></button></div><div class="ag-row ag-boolean"><div class="ag-line"><span class="ag-label">HUD redraws on ticks</span><button class="ag-switch on" type="button" aria-label="HUD redraws on ticks" aria-pressed="true"><i></i></button></div></div></div></div><div class="ag-thumb" style="opacity: 0; height: 287.445px; transform: translateY(0px);"></div></div></aside></section><div class="ag-tip"></div></div></div></div><div class="frame" style="display: none;">
-          <img id="shot" src="./gui-frost.jpg" width="2000" height="1154" alt="The Frostveil ClickGUI in the Frost theme" fetchpriority="high">
+  </header>
+  <main id="top">
+    <section class="hero">
+      <canvas id="heroScene" class="scene" aria-hidden="true"></canvas>
+      <div class="hero-content shell">
+        <div class="eyebrow reveal">A new toolkit is forming</div>
+        <h1 class="reveal delay-1">Frostveil<br><span>is coming.</span></h1>
+        <p class="hero-copy reveal delay-2">Market signals, spatial awareness, automation, and Lua-powered intelligence. A new way to read the world is on its way.</p>
+        <div class="hero-actions reveal delay-2">
+          <span class="button button-primary" aria-label="Frostveil coming soon">Coming soon</span>
+          <a class="button button-quiet" href="#features">Explore features <b>↓</b></a>
         </div>
-        <div class="themes"><button type="button" class="dot" title="Ash" data-key="ash" aria-label="Ash theme" aria-pressed="false" style="--c: #d9dbdc;"></button><button type="button" class="dot" title="Frost" data-key="frost" aria-label="Frost theme" aria-pressed="true" style="--c: #9bc7d8;"></button><button type="button" class="dot" title="Ember" data-key="ember" aria-label="Ember theme" aria-pressed="false" style="--c: #d48a54;"></button><button type="button" class="dot" title="Amethyst" data-key="amethyst" aria-label="Amethyst theme" aria-pressed="false" style="--c: #a48bd0;"></button><button type="button" class="dot" title="Void" data-key="void" aria-label="Void theme" aria-pressed="false" style="--c: #8d93a5;"></button><button type="button" class="dot" title="Verdant" data-key="verdant" aria-label="Verdant theme" aria-pressed="false" style="--c: #78bd8f;"></button><button type="button" class="dot" title="Crimson" data-key="crimson" aria-label="Crimson theme" aria-pressed="false" style="--c: #cf626f;"></button><button type="button" class="dot" title="Aurora" data-key="aurora" aria-label="Aurora theme" aria-pressed="false" style="--c: #72c8c2;"></button><span id="theme-name" class="theme-name">Frost</span></div>
+        <p class="download-note reveal delay-2">In development · Minecraft 26.2 and up</p>
       </div>
-    </div>
-  </section>
-
-  <section id="buy">
-    <div class="wrap buy">
-      <div>
-        <h2>Buy</h2>
-        <p class="price">$20</p>
-        <p class="price-tax">+ tax where applicable</p>
-        <p class="muted">A lifetime licence with every update, bound to your Discord account and delivered through the Frostveil loader.</p>
+      <div class="hero-index shell reveal delay-2"><span>Frostveil / System overview</span><span><i class="pulse"></i> Four focused modules</span></div>
+    </section>
+    <section class="manifesto shell" id="features">
+      <div class="manifesto-grid">
+        <div>
+          <div class="section-kicker reveal">01 — 04 / Capabilities</div>
+          <h2 class="reveal delay-1">Read the world.<br>Shape your route.</h2>
+        </div>
+        <p class="reveal delay-2">A clear signal changes everything. Frostveil layers fast discovery with a view of the space around you, then leaves the next move in your hands.</p>
       </div>
-      <div>
-        <button id="buy-paused" class="btn btn-primary btn-block" type="button" disabled="" hidden="">Sales are paused</button>
-        <form id="buy-form" novalidate="">
-          <div class="field">
-            <label for="discord-id">Discord user ID</label>
-            <input id="discord-id" name="discord_id" inputmode="numeric" pattern="[0-9]{17,20}" placeholder="123456789012345678" required="" autocomplete="off">
-            <div class="hint">Discord → Settings → Advanced → Developer Mode, then right-click your name → Copy User ID.</div>
+    </section>
+    <section class="earth-tour shell" aria-labelledby="tourTitle">
+      <div class="tour-head"><div><div class="section-kicker reveal">Frostveil / Interactive atlas</div><h2 id="tourTitle" class="reveal delay-1">Four signals.<br>One world.</h2></div><p class="reveal delay-2">Choose a node to visit a Frostveil feature. The globe keeps turning as each region comes into focus.</p></div>
+      <div class="tour-stage reveal delay-1">
+        <div class="tour-globe-wrap">
+          <div class="tour-globe" aria-label="Spinning monochrome 3D sphere with four feature regions">
+            <canvas id="tourEarth" class="tour-earth-canvas" aria-hidden="true"></canvas>
+            <button class="tour-node feature-node node-market" data-stop="0" aria-label="Auction House sniping node">AH SNIPING</button><button class="tour-node feature-node node-render" data-stop="1" aria-label="Rendering and ESP node">RENDERING</button><button class="tour-node feature-node node-auto" data-stop="2" aria-label="Automation node">AUTOMATION</button><button class="tour-node feature-node node-ai" data-stop="3" aria-label="AI and Lua node">AI + LUA</button>
           </div>
-          <label class="check">
-            <input id="agree" type="checkbox" required="">
-            <span>I agree to the <a href="https://skyblocklearnersguide.net/terms.html">terms</a>, <a href="https://skyblocklearnersguide.net/refund.html">refund policy</a> and <a href="https://skyblocklearnersguide.net/privacy.html">privacy policy</a>, and accept that third-party software can get a server account banned.</span>
-          </label>
-          <button id="buy-button" class="btn btn-primary btn-block" type="submit">Continue to checkout</button>
-          <div id="buy-notice" class="notice" aria-live="polite"></div>
-        </form>
+        </div>
+        <aside class="tour-side" aria-live="polite"><div><div class="tour-count" id="tourCount">01 / 04 — MARKET SIGNAL</div><h3 id="tourName">Auction House<br>sniping</h3><p id="tourCopy">Track fresh listings with focused filters and rapid price signals. Move from a world marker to the market opportunity.</p><div class="tour-graph"><canvas id="tourGraph" aria-hidden="true"></canvas></div><div class="tour-hint">Drag to rotate · Scroll to zoom · Select a node</div><div class="tour-dots" aria-hidden="true"><i class="active"></i><i></i><i></i><i></i></div></div><div class="tour-controls"><button id="tourPrev" type="button">← Previous</button><button id="tourNext" type="button">Next feature →</button><button id="tourReset" type="button">Reset view</button></div></aside>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="faq">
-    <div class="wrap">
-      <h2>FAQ</h2>
-      <div class="faq">
-        <details>
-          <summary>Is this a subscription?</summary>
-          <p>No. $20 once, and you keep the licence and every update.</p>
-        </details>
-        <details>
-          <summary>What do I need to run it?</summary>
-          <p>26.1.2 with Fabric, on Windows or Linux. macOS is not supported.(yet)</p>
-        </details>
-        
-        <details>
-          <summary>Can I use it on two computers?</summary>
-          <p>One machine at a time. Moving to a new machine is a reset request, with a limit so licences aren't passed around.</p>
-        </details>
-        <details>
-          <summary>Can I refund it?</summary>
-          <p>Within 14 days if you haven't activated the licence. Details on the <a href="https://skyblocklearnersguide.net/refund.html">refund page</a>.</p>
-        </details>
-        <details>
-          <summary>Who am I paying?</summary>
-          <p>Us. Checkout is run by Shopify, which processes the payment, and your receipt comes from us. Earlier purchases went through Paddle.com, which is why their name is on those statements.</p>
-        </details>
+    <section class="feature shell" id="sniping">
+      <div class="feature-copy">
+        <div class="feature-num reveal">01 / Market signal</div>
+        <h2 class="reveal delay-1">Auction House<br><span>sniping.</span></h2>
+        <p class="reveal delay-2">Catch fresh listings as they appear. Focused filters and rapid price checks bring high-value opportunities into view before the market moves on.</p>
+        <div class="feature-tags reveal delay-2"><span class="tag">Live listing scan</span><span class="tag">Price signals</span><span class="tag">Custom filters</span></div>
       </div>
-    </div>
-  </section>
+      <div class="feature-visual reveal delay-1" aria-label="Animated three-dimensional listing scanner graphic">
+        <div class="visual-label reveal">Signal scanner / 01</div><div class="visual-coord reveal">X 04.21 — Y 08.06</div>
+        <div class="scene-base market-base" aria-hidden="true"><div class="market-wire"></div><div class="market-wire wide"></div><div class="market-cube"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="market-beacon"></div></div>
+        <canvas id="marketScene" class="scene" aria-hidden="true"></canvas>
+        <div class="hud-card hud-one reveal"><small>Search window</small><strong>0.42<em> s</em></strong><small>continuous scan</small></div>
+        <div class="hud-card hud-two reveal"><small>Price delta</small><strong>−18.6<em>%</em></strong><small>signal detected</small></div>
+        <div class="visual-foot reveal"><span>Listing stream / active</span><span>01 — 04</span></div>
+      </div>
+    </section>
 
-</main>
+    <section class="feature shell" id="rendering">
+      <div class="feature-copy">
+        <div class="feature-num reveal">02 / Spatial intelligence</div>
+        <h2 class="reveal delay-1">See beyond<br><span>the surface.</span></h2>
+        <p class="reveal delay-2">Bring nearby mobs and points of interest into a clear spatial view. Trace movement through the environment with a pathfinding graph that makes routes easier to read.</p>
+        <div class="feature-tags reveal delay-2"><span class="tag">Mob ESP</span><span class="tag">Pathfinding graph</span><span class="tag">World overlay</span></div>
+      </div>
+      <div class="feature-visual reveal delay-1" aria-label="Rotating black and white three-dimensional earth with connected nodes">
+        <div class="visual-label reveal">World graph / 02</div><div class="visual-coord reveal">LAT / LON — LIVE</div>
+        <div class="scene-base earth-base" aria-hidden="true">
+          <div class="earth-orbit"></div><div class="earth-orbit second"></div>
+          <div class="earth-sphere">
+            <svg viewBox="0 0 360 220" role="presentation">
+              <g fill="#bbb" opacity=".74">
+                <path d="M26 48l22-12 20 4 13 12 18 2 11 13-5 11-15 2-8 13-13 1-8 17-11-4-3-18-11-8 3-14-14-8z"/>
+                <path d="M104 112l14 8 6 18-5 17-8 22-9 15-8-16-1-20-9-11 4-16z"/>
+                <path d="M162 55l16-10 23 2 14 9 22-2 18 8 27-2 25 12-8 12-22 2-7 12-19-4-9 15-14-4-9-14-18 2-7-12-19 4-14-9-16 1-8-12z"/>
+                <path d="M184 105l17-6 17 8 12 20-7 21-14 12-6 23-14 14-8-16-3-21-10-18 1-20-10-10z"/>
+                <path d="M276 148l18-8 22 7 8 13-9 15-24 4-14-10z"/>
+                <path d="M141 41l5-13 12-4 8 8-7 12z"/>
+              </g>
+              <g fill="none" stroke="#eee" stroke-width="1" opacity=".5"><path d="M41 64Q112 14 187 65T320 73"/><path d="M98 116Q176 183 280 132"/><path d="M70 55Q171 95 292 77"/></g>
+              <g fill="#fff"><circle cx="61" cy="64" r="2.6"/><circle cx="86" cy="77" r="2"/><circle cx="117" cy="134" r="2.5"/><circle cx="178" cy="64" r="2.5"/><circle cx="211" cy="85" r="2.2"/><circle cx="225" cy="129" r="2.7"/><circle cx="263" cy="80" r="2.3"/><circle cx="294" cy="157" r="2.3"/><circle cx="156" cy="46" r="1.8"/></g>
+            </svg>
+          </div>
+        </div>
+        <canvas id="earthScene" class="scene" aria-hidden="true"></canvas>
+        <div class="globe-callout reveal"><strong>Network mapped</strong>Visible nodes<br>Signal routes</div>
+        <div class="visual-foot reveal"><span>Continental node field</span><span>360° rotation</span></div>
+      </div>
+    </section>
 
-<footer class="site-footer">
-  <div class="wrap">
-    
-    <nav>
-      <a href="https://skyblocklearnersguide.net/terms.html">Terms</a>
-      <a href="https://skyblocklearnersguide.net/refund.html">Refunds</a>
-      <a href="https://skyblocklearnersguide.net/privacy.html">Privacy</a>
-      <a data-cfg-href="discordInvite" href="https://discord.gg/6w8JKFB6mZ" data-cfg-row="discordInvite" target="_blank" rel="noopener">Discord</a>
-    </nav>
-  </div>
-</footer>
+    <section class="feature shell" id="automation">
+      <div class="feature-copy">
+        <div class="feature-num reveal">03 / Adaptive workflows</div>
+        <h2 class="reveal delay-1">Let routine<br><span>run itself.</span></h2>
+        <p class="reveal delay-2">Build repeatable actions around your play style. A visual route and configurable triggers keep each routine legible and easy to adjust.</p>
+        <div class="feature-tags reveal delay-2"><span class="tag">Action sequences</span><span class="tag">Route logic</span><span class="tag">Custom triggers</span></div>
+      </div>
+      <div class="feature-visual reveal delay-1" aria-label="Animated three-dimensional automation route graph">
+        <div class="visual-label reveal">Route planner / 03</div><div class="visual-coord reveal">GRID 08 × 08</div>
+        <div class="scene-base route-base" aria-hidden="true"><div class="route-plane"><svg viewBox="0 0 100 100"><path d="M10 79L22 79L22 66L35 66L35 53L48 53L48 40L62 40L62 28L76 28L76 18L91 18" fill="none" stroke="rgba(255,255,255,.72)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 79L22 79L22 66L35 66L35 53L48 53L48 40L62 40L62 28L76 28L76 18L91 18" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="5"/><g fill="#fff"><circle cx="10" cy="79" r="2.3"/><circle cx="22" cy="66" r="1.4"/><circle cx="35" cy="53" r="1.4"/><circle cx="48" cy="40" r="1.4"/><circle cx="62" cy="28" r="1.4"/><circle cx="76" cy="18" r="1.4"/><circle cx="91" cy="18" r="2.3"/></g></svg></div></div>
+        <canvas id="automationScene" class="scene" aria-hidden="true"></canvas>
+        <div class="hud-card hud-one reveal"><small>Routine state</small><strong>ACTIVE</strong><small>sequence 04 / 07</small></div>
+        <div class="hud-card hud-two reveal"><small>Route efficiency</small><strong>94<em>%</em></strong><small>path optimized</small></div>
+        <div class="visual-foot reveal"><span>Waypoint graph / resolved</span><span>03 — 04</span></div>
+      </div>
+    </section>
 
-<script src="./config.js"></script>
-<script src="./site.js"></script>
-<script src="./gui.js"></script>
-<script type="module" src="./vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;60b8bab571ba4e43827d2f2a28f407a5&quot;,&quot;r&quot;:1,&quot;spa&quot;:2}" crossorigin="anonymous"></script>
+    <section class="feature shell" id="ai">
+      <div class="feature-copy">
+        <div class="feature-num reveal">04 / Programmable intelligence</div>
+        <h2 class="reveal delay-1">Make it<br><span>your own.</span></h2>
+        <p class="reveal delay-2">Extend Frostveil with Lua scripting support. Connect decisions, events, and custom logic to shape an AI layer that fits the way you play.</p>
+        <div class="feature-tags reveal delay-2"><span class="tag">AI implementation</span><span class="tag">Lua scripting</span><span class="tag">Custom logic</span></div>
+      </div>
+      <div class="feature-visual reveal delay-1" aria-label="Animated three-dimensional AI network graph">
+        <div class="visual-label reveal">Neural field / 04</div><div class="visual-coord reveal">LUA CORE — READY</div>
+        <div class="scene-base ai-base" aria-hidden="true"><div class="ai-orbit"></div><div class="ai-cage"><svg viewBox="0 0 440 340"><g fill="none" stroke="rgba(255,255,255,.23)" stroke-width="1"><path d="M44 73L131 55M44 73L131 112M44 73L131 169M44 73L131 226M44 73L131 283M44 169L131 55M44 169L131 112M44 169L131 169M44 169L131 226M44 169L131 283M44 265L131 55M44 265L131 112M44 265L131 169M44 265L131 226M44 265L131 283"/><path d="M131 55L220 40M131 55L220 100M131 55L220 160M131 55L220 220M131 55L220 280M131 112L220 40M131 112L220 100M131 112L220 160M131 112L220 220M131 112L220 280M131 169L220 40M131 169L220 100M131 169L220 160M131 169L220 220M131 169L220 280M131 226L220 40M131 226L220 100M131 226L220 160M131 226L220 220M131 226L220 280M131 283L220 40M131 283L220 100M131 283L220 160M131 283L220 220M131 283L220 280"/><path d="M220 40L309 70M220 100L309 70M220 160L309 70M220 220L309 70M220 280L309 70M220 40L309 169M220 100L309 169M220 160L309 169M220 220L309 169M220 280L309 169M220 40L309 268M220 100L309 268M220 160L309 268M220 220L309 268M220 280L309 268M309 70L396 112M309 70L396 226M309 169L396 112M309 169L396 226M309 268L396 112M309 268L396 226"/></g><g fill="#eee"><circle cx="44" cy="73" r="5"/><circle cx="44" cy="169" r="5"/><circle cx="44" cy="265" r="5"/><circle cx="131" cy="55" r="4"/><circle cx="131" cy="112" r="4"/><circle cx="131" cy="169" r="4"/><circle cx="131" cy="226" r="4"/><circle cx="131" cy="283" r="4"/><circle cx="220" cy="40" r="4"/><circle cx="220" cy="100" r="4"/><circle cx="220" cy="160" r="5"/><circle cx="220" cy="220" r="4"/><circle cx="220" cy="280" r="4"/><circle cx="309" cy="70" r="4"/><circle cx="309" cy="169" r="5"/><circle cx="309" cy="268" r="4"/><circle cx="396" cy="112" r="5"/><circle cx="396" cy="226" r="5"/></g></svg></div></div>
+        <canvas id="aiScene" class="scene" aria-hidden="true"></canvas>
+        <div class="lua-window reveal"><div class="lua-head">FROSTVEIL.LUA / 01</div><span>function </span><span class="white">onSignal</span><span>()</span><br>&nbsp; <span class="white">return</span> intent<br><span>end</span></div>
+        <div class="visual-foot reveal"><span>Logic graph / extensible</span><span>04 — 04</span></div>
+      </div>
+    </section>
 
+    <footer class="finale shell">
+      <div class="finale-top">
+        <div><div class="section-kicker reveal">Frostveil / In development</div><h2 class="reveal delay-1">The next move<br><span>is coming.</span></h2></div>
+        <span class="button button-quiet reveal delay-2">Coming soon</span>
+      </div>
+      <div class="footer-line reveal"><span>Frostveil © 2026</span><span>Find your edge / Keep your focus</span></div>
+    </footer>
+  </main>
+  <script>
+    (() => {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          } else entry.target.classList.remove('visible');
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
+      document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
 
-</body></html>
+      const stops = [
+        { count:'01 / 04 — MARKET SIGNAL', name:'Auction House<br>sniping', copy:'Track fresh listings with focused filters and rapid price signals. Move from a world marker to the market opportunity.' },
+        { count:'02 / 04 — SPATIAL INTELLIGENCE', name:'Rendering<br>& ESP', copy:'Map nearby mobs and points of interest. Follow pathfinding routes across the terrain graph.' },
+        { count:'03 / 04 — ADAPTIVE WORKFLOWS', name:'Automation', copy:'Build repeatable action sequences, tune triggers, and trace each route through a clear graph.' },
+        { count:'04 / 04 — PROGRAMMABLE AI', name:'AI + Lua', copy:'Shape custom decisions and event logic with an extensible AI layer and Lua scripting support.' }
+      ];
+      let activeStop = 0, tourTimer;
+      const globe = document.querySelector('.tour-globe');
+      const nodeCoords = [[-105,35],[12,48],[38,-7],[112,29]];
+      const extraCoords = [[-124,48,0],[-96,23,0],[-78,8,0],[3,55,1],[28,42,1],[-8,31,1],[18,-22,2],[42,8,2],[30,-18,2],[98,18,3],[124,38,3],[137,-25,3]];
+      extraCoords.forEach(([lon,lat,stop])=>{const node=document.createElement('button');node.className='tour-node';node.type='button';node.dataset.lon=lon;node.dataset.lat=lat;node.dataset.stop=stop;node.setAttribute('aria-label',`Node for ${stops[stop].name.replace('<br>',' ')}`);globe.appendChild(node);});
+      let globeRotation = 0, targetRotation = 0, globeZoom = 1, targetZoom = 1, pointerStart = null;
+      const updateTour = (index) => {
+        activeStop = (index + stops.length) % stops.length;
+        const stop = stops[activeStop];
+        document.querySelectorAll('.tour-node').forEach((node) => node.classList.toggle('active', Number(node.dataset.stop) === activeStop));
+        document.querySelectorAll('.tour-dots i').forEach((dot, i) => dot.classList.toggle('active', i === activeStop));
+        targetRotation = -nodeCoords[activeStop][0] * Math.PI / 180;
+        targetZoom = 1.62;
+      };
+      document.querySelectorAll('.tour-node').forEach((node) => node.addEventListener('click', () => updateTour(Number(node.dataset.stop))));
+      globe.addEventListener('pointerdown', (event) => { if (event.target.closest('.tour-node')) return; pointerStart = { x:event.clientX, rotation:globeRotation }; globe.classList.add('dragging'); globe.setPointerCapture(event.pointerId); clearInterval(tourTimer); });
+      globe.addEventListener('pointermove', (event) => { if (!pointerStart) return; const delta=(event.clientX-pointerStart.x)/globe.clientWidth*Math.PI*2; globeRotation=pointerStart.rotation+delta; targetRotation=globeRotation; });
+      const stopDrag = () => { pointerStart=null; globe.classList.remove('dragging'); };
+      globe.addEventListener('pointerup', stopDrag); globe.addEventListener('pointercancel', stopDrag);
+      globe.addEventListener('wheel', (event) => { event.preventDefault(); targetZoom=Math.max(.8,Math.min(2.1,targetZoom-event.deltaY*.001)); }, {passive:false});
+      const globeFrame = () => {
+        if (!pointerStart) { globeRotation += ((targetRotation-globeRotation+Math.PI*3)%(Math.PI*2)-Math.PI)*.035; if (targetZoom===1) targetRotation+=.0022; }
+        globeZoom += (targetZoom-globeZoom)*.055;
+        globe.style.transform=`scale(${globeZoom})`;
+        document.querySelectorAll('.tour-node').forEach((node,i) => {
+          const [baseLon,baseLat]=nodeCoords[Number(node.dataset.stop)];
+          const lon=node.dataset.lon===undefined?baseLon:Number(node.dataset.lon), lat=node.dataset.lat===undefined?baseLat:Number(node.dataset.lat), la=lat*Math.PI/180, lo=lon*Math.PI/180+globeRotation;
+          const x=Math.cos(la)*Math.sin(lo), y=-Math.sin(la), z=Math.cos(la)*Math.cos(lo);
+          node.style.left=`${50+x*42}%`; node.style.top=`${50+y*42}%`; node.style.opacity=z>.03?'1':'.12'; node.style.pointerEvents=z>.03?'auto':'none'; node.style.scale=`${.72+Math.max(0,z)*.42}`;
+        });
+        requestAnimationFrame(globeFrame);
+      };
+      requestAnimationFrame(globeFrame);
+      document.querySelector('.tour-node[data-stop="0"]').classList.add('active');
+
+      const TAU = Math.PI * 2;
+      const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+      const mix = (a, b, t) => a + (b - a) * t;
+      const setup = (canvas, draw) => {
+        const ctx = canvas.getContext('2d');
+        let w = 1, h = 1, raf;
+        const resize = () => {
+          const rect = canvas.getBoundingClientRect();
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          w = Math.max(1, rect.width); h = Math.max(1, rect.height);
+          canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        };
+        const render = (now) => {
+          ctx.clearRect(0, 0, w, h);
+          draw(ctx, w, h, now / 1000);
+          raf = requestAnimationFrame(render);
+        };
+        const obs = new ResizeObserver(resize);
+        obs.observe(canvas);
+        resize();
+        raf = requestAnimationFrame(render);
+        return () => { cancelAnimationFrame(raf); obs.disconnect(); };
+      };
+      const line = (ctx, a, b, alpha = .3, width = 1) => {
+        ctx.strokeStyle = `rgba(235,238,242,${alpha})`; ctx.lineWidth = width;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      };
+      const dot = (ctx, p, r, alpha = .8) => {
+        ctx.fillStyle = `rgba(255,255,255,${alpha})`; ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, TAU); ctx.fill();
+      };
+      const perspective = (x, y, z, cx, cy, scale, camera = 4.2) => {
+        const d = camera / (camera + z);
+        return { x: cx + x * scale * d, y: cy + y * scale * d, d };
+      };
+      const ring = (ctx, x, y, rx, ry, angle, alpha = .18) => {
+        ctx.save(); ctx.translate(x, y); ctx.rotate(angle); ctx.strokeStyle = `rgba(255,255,255,${alpha})`; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, 0, TAU); ctx.stroke(); ctx.restore();
+      };
+      const glow = (ctx, x, y, r) => {
+        const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+        g.addColorStop(0, 'rgba(255,255,255,.12)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
+      };
+
+      setup(document.getElementById('heroScene'), (ctx,w,h,t) => {
+        const cx=w*.57, cy=h*.49, r=Math.min(w,h)*.32;
+        glow(ctx,cx,cy,r*1.6);
+        for(let i=0;i<5;i++) ring(ctx,cx,cy,r*(.72+i*.18),r*(.72+i*.18),t*.08+i*.12,.07);
+        ctx.save(); ctx.translate(cx,cy); ctx.rotate(t*.11);
+        for(let lat=-2;lat<=2;lat++) {
+          const ry=r*Math.cos(lat*.35), y=r*Math.sin(lat*.35);
+          ctx.beginPath(); ctx.ellipse(0,y,r,ry,0,0,TAU); ctx.strokeStyle='rgba(255,255,255,.12)'; ctx.lineWidth=1; ctx.stroke();
+        }
+        for(let i=0;i<8;i++) {
+          ctx.beginPath(); ctx.ellipse(0,0,r*Math.abs(Math.sin(i*Math.PI/8)),r,0,0,TAU);
+          ctx.strokeStyle=`rgba(255,255,255,${i%2?.09:.16})`; ctx.stroke();
+        }
+        const pts=[];
+        for(let i=0;i<42;i++) { const a=i*2.399, rr=r*(.18+.79*((i*37%43)/43)); pts.push({x:Math.cos(a)*rr,y:Math.sin(a)*rr}); }
+        pts.forEach((p,i)=>{ if(i%3===0) line(ctx,p,pts[(i+7)%pts.length],.13); dot(ctx,p,i%7===0?1.5:.8,.5); });
+        ctx.restore();
+        const p1={x:cx+r*.8*Math.cos(t*.25),y:cy+r*.3*Math.sin(t*.25)};
+        dot(ctx,p1,2.2,.95); ring(ctx,p1.x,p1.y,8,8,0,.25);
+      });
+
+      setup(document.getElementById('marketScene'), (ctx,w,h,t) => {
+        const cx=w*.51, cy=h*.51, unit=Math.min(w,h)*.23, rot=t*.24;
+        glow(ctx,cx,cy,unit*2.2);
+        // Perspective floor grid
+        const horizon=cy+unit*.42;
+        for(let i=-6;i<=6;i++) {
+          const x=cx+i*unit*.36;
+          line(ctx,{x,y:horizon},{x:cx+i*unit*1.8,y:h+20},.095,.7);
+        }
+        for(let i=0;i<9;i++) { const k=i/8; const y=horizon+(h-horizon)*k*k; line(ctx,{x:cx-unit*2,y},{x:cx+unit*2,y},.08,.7); }
+        // Rotating wireframe octahedron scanner
+        const verts=[];
+        for(let i=0;i<8;i++) { const a=TAU*i/8+rot; verts.push({x:Math.cos(a)*unit,y:Math.sin(a)*unit*.72,z:Math.sin(a*2)*unit*.36}); }
+        const top={x:0,y:-unit*1.35,z:0}, bot={x:0,y:unit*1.35,z:0};
+        const project=(p)=>perspective(p.x,p.y,p.z,cx,cy,1,4.5);
+        verts.forEach((v,i)=>{ line(ctx,project(v),project(verts[(i+1)%8]),.28); line(ctx,project(v),project(top),.25); line(ctx,project(v),project(bot),.18); });
+        ring(ctx,cx,cy,unit*1.55,unit*.5,rot,.16); ring(ctx,cx,cy,unit*1.4,unit*.42,-rot*.8,.1);
+        // Floating listing signals
+        const cards=[];
+        for(let i=0;i<5;i++) {
+          const a=t*.32+i*TAU/5, rad=unit*(1.22+(i%2)*.24);
+          cards.push(project({x:Math.cos(a)*rad,y:Math.sin(a)*rad*.65,z:Math.cos(a*2)*unit*.65}));
+        }
+        cards.forEach((p,i)=>{ line(ctx,project({x:0,y:0,z:0}),p,.12,.8); const rw=21*p.d, rh=13*p.d; ctx.strokeStyle=`rgba(255,255,255,${.18+i%2*.1})`; ctx.strokeRect(p.x-rw/2,p.y-rh/2,rw,rh); line(ctx,{x:p.x-rw*.28,y:p.y},{x:p.x+rw*.28,y:p.y},.5); dot(ctx,p,1.5,.9); });
+        const scanY=cy+Math.sin(t*1.3)*unit*.85; line(ctx,{x:cx-unit*1.25,y:scanY},{x:cx+unit*1.25,y:scanY},.17);
+      });
+
+      const pointInPoly=(x,y,poly)=>{ let inside=false; for(let i=0,j=poly.length-1;i<poly.length;j=i++){const xi=poly[i][0],yi=poly[i][1],xj=poly[j][0],yj=poly[j][1]; const hit=((yi>y)!=(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi); if(hit)inside=!inside;} return inside; };
+      const continents = [
+        [[-168,70],[-135,72],[-110,60],[-96,54],[-82,50],[-55,48],[-60,29],[-80,8],[-96,15],[-108,27],[-120,34],[-132,52],[-154,58]],
+        [[-81,12],[-65,8],[-48,-1],[-36,-12],[-42,-32],[-53,-56],[-69,-48],[-76,-25]],
+        [[-11,72],[28,71],[42,56],[30,48],[39,34],[23,34],[12,42],[-10,36],[-17,50]],
+        [[-17,35],[12,37],[35,29],[49,10],[40,-10],[31,-34],[16,-35],[2,-25],[-8,-2],[-16,14]],
+        [[30,68],[58,72],[94,68],[121,60],[150,52],[165,44],[142,34],[125,18],[110,5],[91,8],[74,7],[58,22],[44,35],[35,49]],
+        [[112,-11],[131,-10],[153,-19],[150,-37],[132,-44],[115,-33]],
+        [[-8,59],[-2,59],[0,51],[-7,50]],
+      ];
+      const earthNodes=[];
+      for(let lat=-55;lat<=72;lat+=7) for(let lon=-170;lon<=170;lon+=7) {
+        if(continents.some(poly=>pointInPoly(lon,lat,poly))) {
+          const hash=Math.abs(Math.sin(lon*13.17+lat*7.91)*43758.5453)%1;
+          if(hash>.17) earthNodes.push({lon:lon+(hash-.5)*4,lat:lat+(hash-.5)*3});
+        }
+      }
+      setup(document.getElementById('earthScene'), (ctx,w,h,t) => {
+        const cx=w*.48,cy=h*.52,R=Math.min(w,h)*.32,spin=t*.22;
+        glow(ctx,cx,cy,R*1.55);
+        const projectGeo=(lon,lat)=>{
+          const la=lat*Math.PI/180, lo=lon*Math.PI/180+spin;
+          const x=Math.cos(la)*Math.sin(lo), y=-Math.sin(la), z=Math.cos(la)*Math.cos(lo);
+          return {x:cx+x*R,y:cy+y*R,z};
+        };
+        // Orbital rings
+        ring(ctx,cx,cy,R*1.36,R*.28,-.23,.14); ring(ctx,cx,cy,R*1.48,R*.38,.51,.08);
+        // Globe limb and graticule
+        ctx.beginPath();ctx.arc(cx,cy,R,0,TAU);ctx.strokeStyle='rgba(235,235,235,.33)';ctx.lineWidth=1;ctx.stroke();
+        for(let lat=-60;lat<=60;lat+=30) {
+          const rr=R*Math.cos(lat*Math.PI/180), yy=cy-R*Math.sin(lat*Math.PI/180);
+          ctx.beginPath();ctx.ellipse(cx,yy,rr,rr*.19,0,0,TAU);ctx.strokeStyle='rgba(220,220,220,.12)';ctx.lineWidth=.7;ctx.stroke();
+        }
+        for(let i=0;i<8;i++) { ctx.beginPath();ctx.ellipse(cx,cy,R*Math.abs(Math.sin(i*Math.PI/8)),R,0,0,TAU);ctx.strokeStyle='rgba(220,220,220,.10)';ctx.lineWidth=.7;ctx.stroke(); }
+        const visible=[];
+        for(const node of earthNodes) { const p=projectGeo(node.lon,node.lat); if(p.z>0.015) visible.push({...p,lon:node.lon,lat:node.lat}); }
+        // Connect neighboring continental points into a geodesic-like network
+        for(let i=0;i<visible.length;i++) {
+          const a=visible[i];
+          for(let j=i+1;j<Math.min(visible.length,i+7);j++) {
+            const b=visible[j], d=Math.hypot(a.lon-b.lon,a.lat-b.lat);
+            if(d<10.5 && (i+j)%3!==0) line(ctx,a,b,.13*(Math.min(a.z,b.z)),.65);
+          }
+        }
+        visible.forEach((p,i)=>{ if(i%5===0){ctx.beginPath();ctx.arc(p.x,p.y,2.7,0,TAU);ctx.strokeStyle=`rgba(255,255,255,${.16*p.z})`;ctx.stroke();} dot(ctx,p,i%9===0?1.65:1.05,.35+p.z*.6); });
+        // A few active cross-continent links
+        const anchors=[[-100,38],[-3,48],[32,1],[104,30],[137,-25],[-62,-15]];
+        const picks=anchors.map(([lo,la])=>projectGeo(lo,la)).filter(p=>p.z>.1);
+        picks.forEach((p,i)=>{ const q=picks[(i+2)%picks.length]; if(q) { ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.quadraticCurveTo(cx+(p.x+q.x-2*cx)*.1,cy-R*.25,q.x,q.y);ctx.strokeStyle='rgba(255,255,255,.42)';ctx.lineWidth=.85;ctx.stroke();dot(ctx,p,2.3,1); } });
+        // Subtle polar cap and rim highlight
+        const rim=ctx.createLinearGradient(cx-R,cy,cx+R,cy);rim.addColorStop(0,'rgba(255,255,255,0)');rim.addColorStop(.5,'rgba(255,255,255,.08)');rim.addColorStop(1,'rgba(255,255,255,0)');
+        ctx.fillStyle=rim;ctx.beginPath();ctx.arc(cx,cy,R,0,TAU);ctx.fill();
+      });
+
+      setup(document.getElementById('tourEarth'), (ctx,w,h) => {
+        const cx=w/2, cy=h/2, R=Math.min(w,h)*.47, spin=globeRotation;
+        // Lit sphere body: bright terminator, deep limb shadow, and a crisp spherical rim.
+        const sphere=ctx.createRadialGradient(cx-R*.34,cy-R*.38,R*.04,cx+R*.12,cy+R*.04,R*1.08);
+        sphere.addColorStop(0,'#555'); sphere.addColorStop(.28,'#292929'); sphere.addColorStop(.68,'#111'); sphere.addColorStop(.91,'#050505'); sphere.addColorStop(1,'#000');
+        ctx.fillStyle=sphere;ctx.beginPath();ctx.arc(cx,cy,R,0,TAU);ctx.fill();
+        const geo=(lon,lat)=>{const la=lat*Math.PI/180,lo=lon*Math.PI/180+spin;return{x:cx+Math.cos(la)*Math.sin(lo)*R,y:cy-Math.sin(la)*R,z:Math.cos(la)*Math.cos(lo)}};
+        // Curved latitude and longitude lines make the round form read clearly.
+        for(let lat=-60;lat<=60;lat+=30){const pts=[];for(let lon=-90;lon<=90;lon+=3){const p=geo(lon,lat);if(p.z>=0)pts.push(p);else if(pts.length){ctx.beginPath();pts.forEach((q,i)=>i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y));ctx.strokeStyle='rgba(255,255,255,.18)';ctx.lineWidth=.8;ctx.stroke();pts.length=0;}}if(pts.length){ctx.beginPath();pts.forEach((q,i)=>i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y));ctx.strokeStyle='rgba(255,255,255,.18)';ctx.lineWidth=.8;ctx.stroke();}}
+        for(let mer=-75;mer<=75;mer+=25){ctx.beginPath();let started=false;for(let lat=-88;lat<=88;lat+=2){const p=geo(mer,lat);if(p.z>0){if(!started){ctx.moveTo(p.x,p.y);started=true}else ctx.lineTo(p.x,p.y)}else started=false;}ctx.strokeStyle='rgba(255,255,255,.15)';ctx.lineWidth=.8;ctx.stroke();}
+        // Continental point field mapped onto the sphere surface.
+        for(const n of earthNodes){const p=geo(n.lon,n.lat);if(p.z>.02){ctx.fillStyle=`rgba(245,245,245,${.2+p.z*.68})`;ctx.beginPath();ctx.arc(p.x,p.y,1+p.z*.45,0,TAU);ctx.fill();}}
+        const shade=ctx.createLinearGradient(cx-R,cy,cx+R,cy);shade.addColorStop(0,'rgba(0,0,0,.7)');shade.addColorStop(.28,'rgba(0,0,0,.12)');shade.addColorStop(.65,'rgba(255,255,255,.03)');shade.addColorStop(1,'rgba(0,0,0,.65)');ctx.fillStyle=shade;ctx.beginPath();ctx.arc(cx,cy,R,0,TAU);ctx.fill();
+        ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,R,0,TAU);ctx.stroke();
+        ctx.save();ctx.globalAlpha=.27;ctx.strokeStyle='#fff';ctx.beginPath();ctx.ellipse(cx,cy,R*1.25,R*.28,-.35,0,TAU);ctx.stroke();ctx.restore();
+      });
+
+      setup(document.getElementById('automationScene'), (ctx,w,h,t) => {
+        const cx=w*.5,cy=h*.46,S=Math.min(w,h)*.36;
+        glow(ctx,cx,cy,S*1.7);
+        const rot=-.56, tilt=.76;
+        const proj=(gx,gy,gz=0)=>{
+          const x=(gx-3.5)*.42, y=(gy-3.5)*.42;
+          const xr=x*Math.cos(rot)-y*Math.sin(rot), yr=x*Math.sin(rot)+y*Math.cos(rot);
+          return perspective(xr,yr*Math.cos(tilt)-gz,yr*Math.sin(tilt),cx,cy,S,4.7);
+        };
+        // Raised graph grid with a few deliberately blocked cells
+        const blocked=new Set(['2,1','2,2','5,4','4,5','1,6']);
+        for(let y=0;y<8;y++) for(let x=0;x<8;x++) {
+          const a=proj(x,y),b=proj(x+1,y),c=proj(x+1,y+1),d=proj(x,y+1);
+          ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.lineTo(c.x,c.y);ctx.lineTo(d.x,d.y);ctx.closePath();
+          ctx.strokeStyle='rgba(255,255,255,.12)';ctx.lineWidth=.7;ctx.stroke();
+          if(blocked.has(`${x},${y}`)){ctx.fillStyle='rgba(255,255,255,.035)';ctx.fill();}
+        }
+        const route=[[0,6],[1,6],[1,5],[1,4],[2,4],[3,4],[3,3],[4,3],[5,3],[5,2],[6,2],[6,1],[7,1]];
+        for(let i=0;i<route.length-1;i++) {
+          const a=proj(route[i][0]+.5,route[i][1]+.5,.025),b=proj(route[i+1][0]+.5,route[i+1][1]+.5,.025);
+          line(ctx,a,b,.38,.9);
+        }
+        route.forEach((pt,i)=>{const p=proj(pt[0]+.5,pt[1]+.5,.03); if(i%2===0)dot(ctx,p,1.25,.65);});
+        const q=(t*.16)%1, idx=Math.min(route.length-2,Math.floor(q*(route.length-1))), f=(q*(route.length-1))%1;
+        const a=route[idx],b=route[idx+1],agent=proj(mix(a[0],b[0],f)+.5,mix(a[1],b[1],f)+.5,.1);
+        glow(ctx,agent.x,agent.y,S*.19); dot(ctx,agent,3.3,1); ring(ctx,agent.x,agent.y,8,4,rot,.42);
+        const start=proj(.5,6.5,.06),end=proj(7.5,1.5,.06);
+        [start,end].forEach((p,i)=>{ctx.beginPath();ctx.arc(p.x,p.y,i?4:3,0,TAU);ctx.strokeStyle='rgba(255,255,255,.75)';ctx.stroke();});
+        // Floating route branches
+        for(let i=0;i<9;i++){ const p=proj((i*5+2)%8+.4,(i*3+1)%8+.4,.14+Math.sin(t+i)*.035); dot(ctx,p,1,.42); }
+      });
+
+      setup(document.getElementById('aiScene'), (ctx,w,h,t) => {
+        const cx=w*.51,cy=h*.48,S=Math.min(w,h)*.24;
+        glow(ctx,cx,cy,S*2.5);
+        const layers=[3,5,6,4,3], nodes=[];
+        const rot=t*.12;
+        const project=(x,y,z)=>{
+          const xr=x*Math.cos(rot)-z*Math.sin(rot), zr=x*Math.sin(rot)+z*Math.cos(rot);
+          return perspective(xr,y,zr,cx,cy,S*1.17,4.5);
+        };
+        for(let l=0;l<layers.length;l++) {
+          const count=layers[l];
+          for(let n=0;n<count;n++) {
+            const y=(n-(count-1)/2)*.53;
+            const z=Math.sin(l*.8+n*1.7)*.52;
+            nodes.push({l,n,p:project((l-2)*1.05,y,z),y,z});
+          }
+        }
+        // Inter-layer synapses
+        for(let l=0;l<layers.length-1;l++) {
+          const left=nodes.filter(n=>n.l===l),right=nodes.filter(n=>n.l===l+1);
+          left.forEach((a,i)=>right.forEach((b,j)=>{if((i*3+j*5+l)%3!==0)line(ctx,a.p,b.p,.12,.75);}));
+        }
+        // Three-dimensional wireframe around the network
+        const cube=[];for(let x of [-1,1])for(let y of [-1,1])for(let z of [-1,1])cube.push({x:x*2.6,y:y*1.7,z:z*1.2});
+        cube.forEach((p,i)=>cube.slice(i+1).forEach(q=>{const dif=+(p.x!==q.x)+ +(p.y!==q.y)+ +(p.z!==q.z);if(dif===1)line(ctx,project(p.x,p.y,p.z),project(q.x,q.y,q.z),.11,.7);}));
+        nodes.forEach((node,i)=>{const wave=(Math.sin(t*1.1+i*.8)+1)*.5; if(wave>.68)ring(ctx,node.p.x,node.p.y,5+wave*3,5+wave*3,0,.18); dot(ctx,node.p,1.6+wave*.7,.52+wave*.45);});
+        // Core pulse and orbital circuit
+        ring(ctx,cx,cy,S*2.05,S*.48,t*.22,.17);ring(ctx,cx,cy,S*1.8,S*.36,-t*.19,.1);
+        for(let i=0;i<7;i++){ const a=t*.2+i*TAU/7,p={x:cx+Math.cos(a)*S*1.85,y:cy+Math.sin(a)*S*.45}; dot(ctx,p,1.4,.7); }
+      });
+    })();
+  </script>
+</body>
+</html>

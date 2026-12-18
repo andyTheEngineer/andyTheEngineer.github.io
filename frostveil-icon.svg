@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">Frostveil</title>
+  <desc id="desc">A monochrome frost shard wrapped in a flowing veil.</desc>
+  <defs>
+    <linearGradient id="ice" x1="50" y1="34" x2="200" y2="224" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#a8a8a8"/>
+    </linearGradient>
+    <linearGradient id="veil" x1="28" y1="78" x2="224" y2="185" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff" stop-opacity=".94"/>
+      <stop offset="1" stop-color="#777" stop-opacity=".42"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="58" fill="#050505"/>
+  <circle cx="128" cy="128" r="96" fill="none" stroke="#fff" stroke-opacity=".12"/>
+  <path d="M44 157c15-47 58-83 109-83 23 0 43 7 59 20-19-8-41-8-62 0-37 14-56 43-68 74-10 24-23 40-42 48 11-16 15-34 4-59Z" fill="url(#veil)"/>
+  <path d="M139 39 88 128l36 2-24 87 69-110-38-1 29-67-21 0Z" fill="url(#ice)"/>
+  <path d="m80 112 23 11m-34 25 29 3m82-58-22 19m31 8-24 13" fill="none" stroke="#fff" stroke-linecap="round" stroke-opacity=".58" stroke-width="4"/>
+  <circle cx="128" cy="128" r="3" fill="#fff"/>
+</svg>
