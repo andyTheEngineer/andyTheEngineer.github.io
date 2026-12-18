@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="621" height="621" viewBox="0 0 621 621" fill="none">
+  <title>Frostveil Logo</title>
+  <desc>Clean metallic Frostveil A mark with an integrated ash swoosh, on a transparent background.</desc>
+  <defs>
+    <linearGradient id="metal" x1="311" y1="35" x2="311" y2="536" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E1E1E0"/>
+      <stop offset="0.46" stop-color="#B8BABB"/>
+      <stop offset="1" stop-color="#626669"/>
+    </linearGradient>
+    <linearGradient id="swoosh" x1="84" y1="527" x2="340" y2="315" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#74787B"/>
+      <stop offset="0.46" stop-color="#AEB1B2"/>
+      <stop offset="1" stop-color="#D7D8D7"/>
+    </linearGradient>
+  </defs>
+  <path d="M311 35 68 536c42-6 78-24 107-49l136-316 157 317c22 25 51 41 86 48L311 35Z" fill="url(#metal)" stroke="#292C2E" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M68 536c34-51 74-88 117-113 52-31 107-41 155-108 1 54-27 99-68 129-58 43-130 79-204 92Z" fill="url(#swoosh)" stroke="#3A3D3F" stroke-width="2" stroke-linejoin="round"/>
+</svg>
